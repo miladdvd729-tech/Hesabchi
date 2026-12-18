@@ -3,120 +3,273 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#101827">
-<meta name="description" content="حسابچی؛ ابزارهای رایگان محاسبه درصد، تخفیف، سود، BMI و تبدیل واحد.">
-<title>حسابچی | ابزارهای محاسباتی رایگان</title>
+<meta name="description" content="حسابچی؛ ماشین حساب آنلاین فارسی، تبدیل تاریخ شمسی، میلادی و قمری و ابزارهای رایگان محاسباتی.">
+<title>حسابچی | ماشین حساب و تبدیل تاریخ</title>
+
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#f3f6fb;color:#172033;font-family:Tahoma,Arial,sans-serif}
-header{background:#101827;color:white;padding:25px 18px;text-align:center}
+header{background:#101827;color:white;padding:30px 16px;text-align:center}
 header h1{font-size:30px;margin:0 0 10px}
 header p{color:#cbd5e1;margin:0}
-main{max-width:850px;margin:30px auto;padding:0 15px}
+main{max-width:1000px;margin:28px auto;padding:0 14px}
 .intro{text-align:center;margin-bottom:25px}
-.intro h2{font-size:23px}
-.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:15px}
+.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
 .card{background:white;border:1px solid #e2e8f0;border-radius:15px;padding:20px;box-shadow:0 4px 14px #00000008}
 .card h3{margin-top:0;color:#155eef}
-input{width:100%;padding:12px;margin:7px 0;border:1px solid #cbd5e1;border-radius:9px;font-size:16px}
-button{width:100%;padding:12px;background:#155eef;color:white;border:0;border-radius:9px;font-size:15px;cursor:pointer;margin-top:8px}
-.result{margin-top:12px;padding:12px;background:#edf5ff;border-radius:9px;font-weight:bold;min-height:42px}
+input,select{width:100%;padding:13px;margin:7px 0;border:1px solid #cbd5e1;border-radius:9px;font-size:16px;background:white}
+button{width:100%;padding:13px;background:#155eef;color:white;border:0;border-radius:9px;font-size:15px;cursor:pointer;margin-top:8px}
+button:hover{background:#104ac0}
+.result{margin-top:12px;padding:13px;background:#edf5ff;border-radius:9px;min-height:45px;line-height:2;overflow-wrap:anywhere;white-space:pre-line}
+.calendar{grid-column:1/-1}
+.date-result{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-top:12px}
+.date-box{background:#f1f5f9;padding:14px;border-radius:10px;line-height:2}
+.date-box strong{color:#155eef;display:block}
+.note{font-size:12px;color:#64748b;line-height:2}
 footer{text-align:center;color:#64748b;padding:30px 10px;font-size:13px}
 </style>
+
+<script src="https://cdn.jsdelivr.net/npm/moment@2.30.1/min/moment.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/moment-jalaali@0.10.4/build/moment-jalaali.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/moment-hijri@3.0.0/dist/moment-hijri.js"></script>
 </head>
+
 <body>
 <header>
 <h1>حسابچی 🧮</h1>
-<p>محاسبات روزمره، سریع و کاملاً رایگان</p>
+<p>محاسبات روزمره و تبدیل تاریخ، سریع و رایگان</p>
 </header>
+
 <main>
 <div class="intro">
-<h2>چه چیزی می‌خواهی حساب کنی؟</h2>
+<h2>ابزارهای حسابچی</h2>
 <p>ابزار مورد نظرت را انتخاب کن و جواب را فوری بگیر.</p>
 </div>
+
 <div class="tools">
+
+<section class="card calendar">
+<h3>📅 تبدیل تاریخ شمسی، میلادی و قمری</h3>
+<p>نوع تاریخ ورودی را انتخاب کن:</p>
+<select id="calendarType">
+<option value="jalali">شمسی</option>
+<option value="gregorian">میلادی</option>
+<option value="hijri">قمری (ام‌القری)</option>
+</select>
+<input id="dateInput" type="text" placeholder="مثلاً 1405/09/27">
+<button onclick="convertDate()">تبدیل تاریخ</button>
+<div class="result" id="dateResult">تاریخ معادل و روز هفته اینجا نمایش داده می‌شود.</div>
+<p class="note">تاریخ قمری بر اساس کتابخانه محاسباتی است و ممکن است با تقویم رسمی رؤیت هلال یک روز تفاوت داشته باشد. مناسبت‌ها در این نسخه محدود هستند.</p>
+</section>
 
 <section class="card">
 <h3>محاسبه درصد</h3>
-<input id="a1" type="number" placeholder="عدد اصلی">
-<input id="a2" type="number" placeholder="درصد">
+<input id="a1" inputmode="decimal" placeholder="عدد اصلی">
+<input id="a2" inputmode="decimal" placeholder="درصد">
 <button onclick="percent()">محاسبه کن</button>
 <div class="result" id="r1">نتیجه اینجا نمایش داده می‌شود</div>
 </section>
 
 <section class="card">
 <h3>محاسبه تخفیف</h3>
-<input id="b1" type="number" placeholder="قیمت اولیه">
-<input id="b2" type="number" placeholder="درصد تخفیف">
+<input id="b1" inputmode="decimal" placeholder="قیمت اولیه">
+<input id="b2" inputmode="decimal" placeholder="درصد تخفیف">
 <button onclick="discount()">محاسبه کن</button>
 <div class="result" id="r2">قیمت نهایی اینجا نمایش داده می‌شود</div>
 </section>
 
 <section class="card">
 <h3>محاسبه سود فروش</h3>
-<input id="c1" type="number" placeholder="قیمت خرید">
-<input id="c2" type="number" placeholder="قیمت فروش">
+<input id="c1" inputmode="decimal" placeholder="قیمت خرید">
+<input id="c2" inputmode="decimal" placeholder="قیمت فروش">
 <button onclick="profit()">محاسبه کن</button>
 <div class="result" id="r3">سود اینجا نمایش داده می‌شود</div>
 </section>
 
 <section class="card">
 <h3>محاسبه مالیات دلخواه</h3>
-<input id="d1" type="number" placeholder="مبلغ">
-<input id="d2" type="number" placeholder="نرخ مالیات (درصد)">
+<input id="d1" inputmode="decimal" placeholder="مبلغ">
+<input id="d2" inputmode="decimal" placeholder="نرخ مالیات (درصد)">
 <button onclick="tax()">محاسبه کن</button>
 <div class="result" id="r4">نتیجه اینجا نمایش داده می‌شود</div>
 </section>
 
 <section class="card">
 <h3>تبدیل متر به سانتی‌متر</h3>
-<input id="e1" type="number" placeholder="مقدار به متر">
+<input id="e1" inputmode="decimal" placeholder="مقدار به متر">
 <button onclick="convert()">تبدیل کن</button>
 <div class="result" id="r5">نتیجه اینجا نمایش داده می‌شود</div>
 </section>
 
 <section class="card">
 <h3>محاسبه BMI</h3>
-<input id="f1" type="number" placeholder="وزن به کیلوگرم">
-<input id="f2" type="number" placeholder="قد به سانتی‌متر">
+<input id="f1" inputmode="decimal" placeholder="وزن به کیلوگرم">
+<input id="f2" inputmode="decimal" placeholder="قد به سانتی‌متر">
 <button onclick="bmi()">محاسبه کن</button>
 <div class="result" id="r6">نتیجه اینجا نمایش داده می‌شود</div>
 </section>
 
 </div>
 </main>
-<footer>حسابچی | ابزارهای رایگان فارسی<br>نتایج محاسباتی صرفاً جهت اطلاع هستند.</footer>
+
+<footer>
+حسابچی | ابزارهای رایگان فارسی
+<br>نتایج محاسباتی صرفاً جهت اطلاع هستند.
+</footer>
+
 <script>
-const num=id=>Number(document.getElementById(id).value);
-const show=(id,msg)=>document.getElementById(id).textContent=msg;
-const valid=(...v)=>v.every(x=>Number.isFinite(x)) ;
+function normalizeDigits(value){
+  const fa='۰۱۲۳۴۵۶۷۸۹';
+  const ar='٠١٢٣٤٥٦٧٨٩';
+  return String(value)
+    .replace(/[۰-۹]/g,d=>fa.indexOf(d))
+    .replace(/[٠-٩]/g,d=>ar.indexOf(d))
+    .replace(/,/g,'')
+    .replace(/٬/g,'')
+    .replace(/٫/g,'.')
+    .trim();
+}
+
+function num(id){
+  return Number(normalizeDigits(document.getElementById(id).value));
+}
+
+function show(id,msg){
+  document.getElementById(id).textContent=msg;
+}
+
+function formatNumber(value){
+  return Number(value).toLocaleString('en-US',{
+    maximumFractionDigits:4
+  });
+}
+
+function valid(...values){
+  return values.every(Number.isFinite);
+}
+
 function percent(){
-let a=num('a1'),b=num('a2');
-show('r1',valid(a,b)?(a*b/100).toLocaleString('fa-IR'):'اعداد را وارد کن');
+  let a=num('a1'),b=num('a2');
+  show('r1',valid(a,b)?formatNumber(a*b/100):'اعداد معتبر وارد کن');
 }
+
 function discount(){
-let a=num('b1'),b=num('b2');
-show('r2',valid(a,b)?'قیمت نهایی: '+(a*(1-b/100)).toLocaleString('fa-IR'):'اعداد را وارد کن');
+  let a=num('b1'),b=num('b2');
+  if(!valid(a,b)||a<0||b<0||b>100){
+    show('r2','مبلغ و درصد معتبر وارد کن');
+    return;
+  }
+  show('r2','مقدار تخفیف: '+formatNumber(a*b/100)+
+    '\nقیمت نهایی: '+formatNumber(a*(1-b/100)));
 }
+
 function profit(){
-let a=num('c1'),b=num('c2');
-show('r3',valid(a,b)?'سود: '+(b-a).toLocaleString('fa-IR')+' | حاشیه سود: '+(b===0?0:((b-a)/b*100).toFixed(2))+'٪':'اعداد را وارد کن');
+  let a=num('c1'),b=num('c2');
+  show('r3',valid(a,b)?
+    'سود: '+formatNumber(b-a)+' | حاشیه سود: '+
+    formatNumber(b===0?0:(b-a)/b*100)+'٪':
+    'اعداد معتبر وارد کن');
 }
+
 function tax(){
-let a=num('d1'),b=num('d2');
-show('r4',valid(a,b)?'مالیات: '+(a*b/100).toLocaleString('fa-IR')+' | مجموع: '+(a+a*b/100).toLocaleString('fa-IR'):'اعداد را وارد کن');
+  let a=num('d1'),b=num('d2');
+  show('r4',valid(a,b)?
+    'مالیات: '+formatNumber(a*b/100)+
+    ' | مجموع: '+formatNumber(a+a*b/100):
+    'اعداد معتبر وارد کن');
 }
+
 function convert(){
-let a=num('e1');
-show('r5',valid(a)?(a*100).toLocaleString('fa-IR')+' سانتی‌متر':'مقدار را وارد کن');
+  let a=num('e1');
+  show('r5',Number.isFinite(a)?
+    formatNumber(a*100)+' سانتی‌متر':
+    'مقدار معتبر وارد کن');
 }
+
 function bmi(){
-let w=num('f1'),h=num('f2')/100;
-if(!valid(w,h)||w<=0||h<=0){show('r6','وزن و قد معتبر وارد کن');return;}
-let v=w/(h*h);
-show('r6','BMI: '+v.toFixed(1)+' | '+(v<18.5?'کمبود وزن':v<25?'محدوده معمول':v<30?'اضافه وزن':'چاقی')+' (تشخیص پزشکی نیست)');
+  let w=num('f1'),h=num('f2')/100;
+  if(!valid(w,h)||w<=0||h<=0){
+    show('r6','وزن و قد معتبر وارد کن');
+    return;
+  }
+  let v=w/(h*h);
+  show('r6','BMI: '+formatNumber(v)+' | '+
+    (v<18.5?'کمبود وزن':v<25?'محدوده معمول':
+    v<30?'اضافه وزن':'چاقی')+
+    ' (تشخیص پزشکی نیست)');
 }
+
+/* تبدیل تاریخ */
+function convertDate(){
+  const type=document.getElementById('calendarType').value;
+  let input=normalizeDigits(document.getElementById('dateInput').value);
+  let date=null;
+
+  try{
+    if(type==='jalali'){
+      date=moment(input,'jYYYY/jM/jD',true);
+    }else if(type==='gregorian'){
+      date=moment(input,'YYYY/M/D',true);
+    }else{
+      date=moment(input,'iYYYY/iM/iD',true);
+    }
+
+    if(!date || !date.isValid()){
+      show('dateResult','تاریخ معتبر نیست. نمونه: 1405/09/27');
+      return;
+    }
+
+    let jalali=date.format('jYYYY/jMM/jDD');
+    let gregorian=date.format('YYYY/MM/DD');
+    let hijri=date.format('iYYYY/iMM/iDD');
+    let weekday=date.locale('fa').format('dddd');
+    let events=getEvents(date);
+
+    show('dateResult',
+      'شمسی: '+jalali+
+      '\nمیلادی: '+gregorian+
+      '\nقمری: '+hijri+
+      '\nروز هفته: '+weekday+
+      '\nمناسبت‌ها: '+(events.length?events.join('، '):
+      'مناسبت ثبت‌شده‌ای در فهرست حسابچی پیدا نشد')
+    );
+
+  }catch(error){
+    show('dateResult','خطا در تبدیل تاریخ. دوباره تلاش کن.');
+  }
+}
+
+/* مناسبت‌های ثابت و نمونه */
+function getEvents(date){
+  let events=[];
+  let j=date.format('jM/jD');
+
+  const solar={
+    '1/1':'نوروز',
+    '1/2':'عید نوروز',
+    '1/3':'عید نوروز',
+    '1/4':'روز طبیعت',
+    '11/22':'پیروزی انقلاب اسلامی',
+    '12/29':'روز ملی شدن صنعت نفت'
+  };
+
+  if(solar[j])events.push(solar[j]);
+
+  return events;
+}
+
+/* جداکننده سه‌رقمی هنگام تایپ */
+document.querySelectorAll('input[inputmode="decimal"]').forEach(input=>{
+  input.addEventListener('input',()=>{
+    let value=normalizeDigits(input.value);
+    if(!value)return;
+    let parts=value.split('.');
+    parts[0]=parts[0].replace(/\B(?=(\d{3})+(?!\d))/g,',');
+    input.value=parts.join('.');
+  });
+});
 </script>
 </body>
 </html>
