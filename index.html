@@ -4,36 +4,204 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="حسابچی؛ ابزارهای رایگان آنلاین فارسی برای تبدیل تاریخ و محاسبات روزمره">
+<meta name="description" content="حسابچی؛ ابزارهای رایگان آنلاین فارسی برای تبدیل تاریخ، محاسبه درصد، تخفیف، سود، مالیات و BMI">
 <title>حسابچی | ابزارهای آنلاین فارسی</title>
 
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#f3f6fb;color:#172033;font-family:Tahoma,Arial,sans-serif;line-height:1.8}
-header{background:linear-gradient(135deg,#123b75,#1765b5);color:white;text-align:center;padding:30px 15px}
-header h1{margin:0;font-size:30px}
-header p{margin:5px 0 0;color:#e3edff}
-main{max-width:850px;margin:20px auto;padding:0 12px}
-.card{background:white;border-radius:16px;padding:20px;margin-bottom:18px;box-shadow:0 3px 15px #17203312}
-h2{font-size:20px;margin:0 0 15px;color:#174b87}
-label{display:block;font-weight:bold;margin:12px 0 5px}
-input,select{width:100%;padding:13px;border:1px solid #d5deeb;border-radius:10px;font-size:17px;background:white;color:#172033;font-family:inherit}
-button{width:100%;padding:13px;border:0;border-radius:10px;background:#1765b5;color:white;font-size:17px;font-family:inherit;font-weight:bold;margin-top:14px;cursor:pointer}
-.result{background:#edf5ff;border-radius:10px;padding:14px;margin-top:14px;min-height:45px;white-space:pre-line;overflow-wrap:anywhere}
-.error{color:#c62828;background:#fff0f0}
-.success{color:#1765b5;font-weight:bold}
-.small{font-size:13px;color:#68758a}
-footer{text-align:center;color:#718096;padding:25px;font-size:13px}
+:root{
+--primary:#2563eb;
+--primary-dark:#1746a2;
+--accent:#0d9488;
+--bg:#f4f7fc;
+--text:#17243b;
+--muted:#718096;
+--border:#e5eaf2;
+}
+body{
+margin:0;
+background:var(--bg);
+color:var(--text);
+font-family:Tahoma,Arial,sans-serif;
+line-height:1.9;
+}
+header{
+position:relative;
+overflow:hidden;
+background:linear-gradient(125deg,#102b59,#1d4ed8 65%,#0d9488);
+color:white;
+text-align:center;
+padding:48px 18px 55px;
+border-radius:0 0 30px 30px;
+}
+header:before,header:after{
+content:"";
+position:absolute;
+border-radius:50%;
+background:#ffffff12;
+}
+header:before{
+width:230px;height:230px;
+top:-120px;right:-60px;
+}
+header:after{
+width:180px;height:180px;
+bottom:-110px;left:-30px;
+}
+header h1{
+position:relative;
+margin:0;
+font-size:36px;
+font-weight:900;
+letter-spacing:-1px;
+}
+header p{
+position:relative;
+margin:8px 0 0;
+color:#dbeafe;
+font-size:15px;
+}
+main{
+max-width:850px;
+margin:28px auto;
+padding:0 15px;
+}
+.intro{
+text-align:center;
+color:#64748b;
+font-size:14px;
+margin:0 0 22px;
+}
+.card{
+background:white;
+border:1px solid #e8edf5;
+border-radius:20px;
+padding:24px;
+margin-bottom:20px;
+box-shadow:0 8px 28px #1e3a8a0b;
+transition:box-shadow .2s;
+}
+.card:hover{
+box-shadow:0 12px 32px #1e3a8a14;
+}
+h2{
+font-size:20px;
+font-weight:800;
+color:#183b72;
+margin:0 0 18px;
+padding-bottom:12px;
+border-bottom:1px solid #edf1f7;
+}
+label{
+display:block;
+font-size:14px;
+font-weight:bold;
+margin:14px 0 7px;
+color:#34445f;
+}
+input,select{
+width:100%;
+padding:14px 15px;
+border:1px solid #dce4f0;
+border-radius:12px;
+font-size:16px;
+background:#fbfcff;
+color:#17243b;
+font-family:inherit;
+outline:none;
+transition:border .2s,box-shadow .2s;
+}
+input:focus,select:focus{
+border-color:var(--primary);
+box-shadow:0 0 0 4px #2563eb16;
+background:white;
+}
+button{
+width:100%;
+padding:14px 18px;
+border:0;
+border-radius:12px;
+background:linear-gradient(110deg,var(--primary),var(--primary-dark));
+color:white;
+font-size:16px;
+font-family:inherit;
+font-weight:bold;
+margin-top:17px;
+cursor:pointer;
+box-shadow:0 5px 13px #2563eb30;
+transition:transform .2s,filter .2s;
+}
+button:hover{
+filter:brightness(1.08);
+transform:translateY(-2px);
+}
+button:active{transform:scale(.99)}
+.result{
+background:#f1f6ff;
+border:1px solid #e0eaff;
+border-radius:13px;
+padding:16px;
+margin-top:15px;
+min-height:48px;
+white-space:pre-line;
+overflow-wrap:anywhere;
+color:#23416d;
+font-size:15px;
+}
+.result.success{
+background:#ecfdf5;
+border-color:#c8f2df;
+color:#087653;
+font-weight:bold;
+}
+.result.error{
+background:#fff1f2;
+border-color:#fecdd3;
+color:#be123c;
+}
+.small{
+font-size:12px;
+color:var(--muted);
+margin-top:8px;
+}
+footer{
+text-align:center;
+color:#8290a5;
+padding:28px 15px;
+font-size:13px;
+}
+@media(max-width:600px){
+header{
+padding:35px 15px 42px;
+border-radius:0 0 23px 23px;
+}
+header h1{font-size:30px}
+header p{font-size:13px}
+main{margin:18px auto;padding:0 12px}
+.card{
+padding:18px;
+border-radius:16px;
+margin-bottom:15px;
+}
+h2{font-size:18px}
+input,select{padding:13px;font-size:16px}
+button{padding:14px}
+}
 </style>
 </head>
 
 <body>
+
 <header>
 <h1>حسابچی</h1>
 <p>ابزارهای هوشمند و رایگان آنلاین</p>
 </header>
 
 <main>
+
+<p class="intro">
+با حسابچی محاسبات روزمره‌ات را سریع، ساده و رایگان انجام بده.
+</p>
 
 <section class="card">
 <h2>📅 تبدیل هوشمند تاریخ</h2>
@@ -59,7 +227,9 @@ footer{text-align:center;color:#718096;padding:25px;font-size:13px}
 <button id="convertDate">تبدیل تاریخ</button>
 <div id="dateResult" class="result">نتیجه تبدیل تاریخ اینجا نمایش داده می‌شود.</div>
 
-<p class="small">تاریخ قمری بر اساس تقویم محاسباتی ام‌القری است و ممکن است با تقویم رسمی محلی یک روز اختلاف داشته باشد.</p>
+<p class="small">
+تاریخ قمری بر اساس تقویم محاسباتی ام‌القری است و ممکن است با تقویم رسمی محلی یک روز اختلاف داشته باشد.
+</p>
 </section>
 
 <section class="card">
@@ -123,17 +293,17 @@ footer{text-align:center;color:#718096;padding:25px;font-size:13px}
 
 </main>
 
-<footer>حسابچی | ابزارهای آنلاین فارسی</footer>
+<footer>
+حسابچی | ابزارهای آنلاین فارسی
+</footer>
 
 <script>
-/* اعداد فارسی و عربی به انگلیسی */
 function englishDigits(value){
 return String(value)
 .replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d))
 .replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d));
 }
 
-/* خواندن عدد ماشین حساب */
 function getNumber(id){
 let value=englishDigits(document.getElementById(id).value)
 .replace(/,/g,"").replace(/٬/g,"").trim();
@@ -150,7 +320,6 @@ el.textContent=text;
 el.className=error?"result error":"result";
 }
 
-/* ساخت ابزارهای تقویم داخلی مرورگر */
 const calendarNames={
 jalali:"شمسی",
 gregorian:"میلادی",
@@ -181,7 +350,6 @@ hijri:createCalendarFormatter("islamic-umalqura")
 console.error("Calendar initialization error:",error);
 }
 
-/* دریافت سال و ماه و روز */
 function getCalendarParts(date,type){
 const formatter=calendarFormatters[type];
 if(!formatter)throw new Error("مرورگر از این تقویم پشتیبانی نمی‌کند.");
@@ -198,7 +366,6 @@ result[part.type]=Number(part.value);
 return result;
 }
 
-/* ساخت تاریخ میلادی بدون خطای سال‌های زیر 100 */
 function makeUTCDate(year,month,day){
 const date=new Date(0);
 date.setUTCHours(12,0,0,0);
@@ -210,7 +377,6 @@ function pad(value){
 return String(value).padStart(2,"0");
 }
 
-/* تبدیل تاریخ ورودی به روز میلادی */
 function findGregorianDate(year,month,day,type){
 if(!Number.isInteger(year)||!Number.isInteger(month)||!Number.isInteger(day)){
 return null;
@@ -232,7 +398,6 @@ return null;
 return date;
 }
 
-/* محدوده تقریبی جست‌وجو برای یافتن روز دقیق */
 const approximateYear=
 type==="jalali"?year+621:year+579;
 
@@ -251,7 +416,6 @@ return date;
 return null;
 }
 
-/* نمایش تاریخ در تقویم مقصد */
 function formatCalendarDate(date,type){
 const parts=getCalendarParts(date,type);
 
@@ -260,7 +424,6 @@ pad(parts.month)+"/"+
 pad(parts.day);
 }
 
-/* ورودی تاریخ و جداکننده خودکار */
 const source=document.getElementById("sourceCalendar");
 const dateInput=document.getElementById("dateInput");
 const hint=document.getElementById("dateHint");
@@ -308,7 +471,6 @@ dateInput.addEventListener("paste",()=>{
 setTimeout(formatDateInput,0);
 });
 
-/* مناسبت‌های محدود ثبت‌شده */
 function getOccasion(date){
 const occasions={
 "01-01":"آغاز سال نو میلادی",
@@ -324,7 +486,6 @@ const occasions={
 return occasions[date.slice(5)]||"";
 }
 
-/* دکمه تبدیل تاریخ */
 function convertDate(){
 const input=dateInput.value.trim();
 const from=source.value;
@@ -394,7 +555,6 @@ true
 document.getElementById("convertDate")
 .addEventListener("click",convertDate);
 
-/* ماشین حساب درصد */
 function calculatePercent(){
 const a=getNumber("percentBase");
 const b=getNumber("percentValue");
@@ -406,7 +566,6 @@ return show("percentResult","هر دو عدد را وارد کن.",true);
 show("percentResult",fmt(a*b/100));
 }
 
-/* ماشین حساب تخفیف */
 function calculateDiscount(){
 const price=getNumber("discountPrice");
 const percent=getNumber("discountPercent");
@@ -425,7 +584,6 @@ show(
 );
 }
 
-/* ماشین حساب سود */
 function calculateProfit(){
 const buy=getNumber("buyPrice");
 const sell=getNumber("sellPrice");
@@ -444,7 +602,6 @@ show(
 );
 }
 
-/* ماشین حساب مالیات */
 function calculateTax(){
 const amount=getNumber("taxAmount");
 const percent=getNumber("taxPercent");
@@ -463,7 +620,6 @@ show(
 );
 }
 
-/* تبدیل متر */
 function calculateMeter(){
 const meter=getNumber("meterValue");
 
@@ -474,7 +630,6 @@ return show("meterResult","مقدار متر را درست وارد کن.",true)
 show("meterResult",fmt(meter*100)+" سانتی‌متر");
 }
 
-/* محاسبه BMI */
 function calculateBMI(){
 const weight=getNumber("weight");
 const height=getNumber("height");
@@ -499,7 +654,6 @@ show(
 );
 }
 
-/* جداکننده سه‌رقمی اعداد */
 document.querySelectorAll(".number").forEach(input=>{
 input.addEventListener("input",()=>{
 let value=englishDigits(input.value)
