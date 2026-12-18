@@ -6,6 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="حسابچی؛ ابزارهای رایگان آنلاین فارسی برای تبدیل تاریخ و محاسبات روزمره">
 <title>حسابچی | ابزارهای آنلاین فارسی</title>
+
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#f3f6fb;color:#172033;font-family:Tahoma,Arial,sans-serif;line-height:1.8}
@@ -18,7 +19,6 @@ h2{font-size:20px;margin:0 0 15px;color:#174b87}
 label{display:block;font-weight:bold;margin:12px 0 5px}
 input,select{width:100%;padding:13px;border:1px solid #d5deeb;border-radius:10px;font-size:17px;background:white;color:#172033;font-family:inherit}
 button{width:100%;padding:13px;border:0;border-radius:10px;background:#1765b5;color:white;font-size:17px;font-family:inherit;font-weight:bold;margin-top:14px;cursor:pointer}
-button:disabled{opacity:.6}
 .result{background:#edf5ff;border-radius:10px;padding:14px;margin-top:14px;min-height:45px;white-space:pre-line;overflow-wrap:anywhere}
 .error{color:#c62828;background:#fff0f0}
 .success{color:#1765b5;font-weight:bold}
@@ -26,15 +26,18 @@ button:disabled{opacity:.6}
 footer{text-align:center;color:#718096;padding:25px;font-size:13px}
 </style>
 </head>
+
 <body>
 <header>
 <h1>حسابچی</h1>
 <p>ابزارهای هوشمند و رایگان آنلاین</p>
 </header>
+
 <main>
 
 <section class="card">
 <h2>📅 تبدیل هوشمند تاریخ</h2>
+
 <label>۱. نوع تاریخ ورودی</label>
 <select id="sourceCalendar">
 <option value="jalali">شمسی</option>
@@ -55,7 +58,8 @@ footer{text-align:center;color:#718096;padding:25px;font-size:13px}
 
 <button id="convertDate">تبدیل تاریخ</button>
 <div id="dateResult" class="result">نتیجه تبدیل تاریخ اینجا نمایش داده می‌شود.</div>
-<p class="small">تاریخ قمری محاسباتی ممکن است با تقویم مبتنی بر رؤیت هلال یک روز اختلاف داشته باشد.</p>
+
+<p class="small">تاریخ قمری بر اساس تقویم محاسباتی ام‌القری است و ممکن است با تقویم رسمی محلی یک روز اختلاف داشته باشد.</p>
 </section>
 
 <section class="card">
@@ -118,57 +122,18 @@ footer{text-align:center;color:#718096;padding:25px;font-size:13px}
 </section>
 
 </main>
+
 <footer>حسابچی | ابزارهای آنلاین فارسی</footer>
 
 <script>
-/* بارگذاری کتابخانه‌ها با دو مسیر جایگزین */
-function loadScript(url){
-return new Promise((resolve,reject)=>{
-const s=document.createElement("script");
-s.src=url;
-s.onload=()=>resolve();
-s.onerror=()=>{s.remove();reject(new Error("بارگذاری ناموفق: "+url));};
-document.head.appendChild(s);
-});
-}
-
-async function loadLibrary(urls,check){
-let lastError;
-for(const url of urls){
-try{
-await loadScript(url);
-if(check())return;
-throw new Error("فایل بارگذاری شد اما افزونه فعال نشد.");
-}catch(e){lastError=e;}
-}
-throw lastError||new Error("کتابخانه بارگذاری نشد.");
-}
-
-const libraryReady=(async()=>{
-await loadLibrary([
-"https://cdn.jsdelivr.net/npm/moment@2.30.1/min/moment.min.js",
-"https://unpkg.com/moment@2.30.1/min/moment.min.js"
-],()=>!!window.moment);
-
-await loadLibrary([
-"https://cdn.jsdelivr.net/npm/moment-jalaali@0.10.5/build/moment-jalaali.js",
-"https://unpkg.com/moment-jalaali@0.10.5/build/moment-jalaali.js"
-],()=>!!window.moment && typeof moment().jYear==="function");
-
-await loadLibrary([
-"https://cdn.jsdelivr.net/npm/moment-hijri@3.0.0/moment-hijri.js",
-"https://unpkg.com/moment-hijri@3.0.0/moment-hijri.js"
-],()=>!!window.moment && typeof moment().iYear==="function");
-
-return true;
-})();
-
+/* اعداد فارسی و عربی به انگلیسی */
 function englishDigits(value){
 return String(value)
 .replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d))
 .replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d));
 }
 
+/* خواندن عدد ماشین حساب */
 function getNumber(id){
 let value=englishDigits(document.getElementById(id).value)
 .replace(/,/g,"").replace(/٬/g,"").trim();
@@ -185,21 +150,144 @@ el.textContent=text;
 el.className=error?"result error":"result";
 }
 
-/* ورودی تاریخ */
+/* ساخت ابزارهای تقویم داخلی مرورگر */
+const calendarNames={
+jalali:"شمسی",
+gregorian:"میلادی",
+hijri:"قمری"
+};
+
+function createCalendarFormatter(calendar){
+return new Intl.DateTimeFormat(
+"en-US-u-ca-"+calendar+"-nu-latn",
+{
+year:"numeric",
+month:"numeric",
+day:"numeric",
+timeZone:"UTC"
+}
+);
+}
+
+let calendarFormatters={};
+
+try{
+calendarFormatters={
+jalali:createCalendarFormatter("persian"),
+gregorian:createCalendarFormatter("gregory"),
+hijri:createCalendarFormatter("islamic-umalqura")
+};
+}catch(error){
+console.error("Calendar initialization error:",error);
+}
+
+/* دریافت سال و ماه و روز */
+function getCalendarParts(date,type){
+const formatter=calendarFormatters[type];
+if(!formatter)throw new Error("مرورگر از این تقویم پشتیبانی نمی‌کند.");
+
+const parts=formatter.formatToParts(date);
+const result={};
+
+for(const part of parts){
+if(["year","month","day"].includes(part.type)){
+result[part.type]=Number(part.value);
+}
+}
+
+return result;
+}
+
+/* ساخت تاریخ میلادی بدون خطای سال‌های زیر 100 */
+function makeUTCDate(year,month,day){
+const date=new Date(0);
+date.setUTCHours(12,0,0,0);
+date.setUTCFullYear(year,month-1,day);
+return date;
+}
+
+function pad(value){
+return String(value).padStart(2,"0");
+}
+
+/* تبدیل تاریخ ورودی به روز میلادی */
+function findGregorianDate(year,month,day,type){
+if(!Number.isInteger(year)||!Number.isInteger(month)||!Number.isInteger(day)){
+return null;
+}
+
+if(year<1||year>3000||month<1||month>12||day<1||day>31){
+return null;
+}
+
+if(type==="gregorian"){
+const date=makeUTCDate(year,month,day);
+
+if(date.getUTCFullYear()!==year||
+date.getUTCMonth()+1!==month||
+date.getUTCDate()!==day){
+return null;
+}
+
+return date;
+}
+
+/* محدوده تقریبی جست‌وجو برای یافتن روز دقیق */
+const approximateYear=
+type==="jalali"?year+621:year+579;
+
+const start=makeUTCDate(approximateYear-1,1,1);
+const end=makeUTCDate(approximateYear+2,1,1);
+
+for(let time=start.getTime();time<end.getTime();time+=86400000){
+const date=new Date(time);
+const parts=getCalendarParts(date,type);
+
+if(parts.year===year&&parts.month===month&&parts.day===day){
+return date;
+}
+}
+
+return null;
+}
+
+/* نمایش تاریخ در تقویم مقصد */
+function formatCalendarDate(date,type){
+const parts=getCalendarParts(date,type);
+
+return String(parts.year)+"/"+
+pad(parts.month)+"/"+
+pad(parts.day);
+}
+
+/* ورودی تاریخ و جداکننده خودکار */
 const source=document.getElementById("sourceCalendar");
 const dateInput=document.getElementById("dateInput");
 const hint=document.getElementById("dateHint");
 
 function formatDateInput(){
-let digits=englishDigits(dateInput.value).replace(/\D/g,"").slice(0,8);
+const digits=englishDigits(dateInput.value)
+.replace(/\D/g,"")
+.slice(0,8);
+
 let value=digits;
-if(digits.length>4)value=digits.slice(0,4)+"/"+digits.slice(4);
-if(digits.length>6)value=digits.slice(0,4)+"/"+digits.slice(4,6)+"/"+digits.slice(6);
+
+if(digits.length>4){
+value=digits.slice(0,4)+"/"+digits.slice(4);
+}
+
+if(digits.length>6){
+value=digits.slice(0,4)+"/"+
+digits.slice(4,6)+"/"+
+digits.slice(6);
+}
+
 dateInput.value=value;
 }
 
 function updateDateInput(){
 dateInput.value="";
+
 if(source.value==="jalali"){
 dateInput.placeholder="مثلاً 1369/08/01";
 hint.textContent="نمونه شمسی: 13690801";
@@ -210,31 +298,17 @@ hint.textContent="نمونه میلادی: 19901023";
 dateInput.placeholder="مثلاً 1411/03/12";
 hint.textContent="نمونه قمری: 14110312";
 }
+
 show("dateResult","نتیجه تبدیل تاریخ اینجا نمایش داده می‌شود.");
 }
 
 source.addEventListener("change",updateDateInput);
 dateInput.addEventListener("input",formatDateInput);
-dateInput.addEventListener("paste",()=>setTimeout(formatDateInput,0));
+dateInput.addEventListener("paste",()=>{
+setTimeout(formatDateInput,0);
+});
 
-const formats={
-jalali:"jYYYY/jMM/jDD",
-gregorian:"YYYY/MM/DD",
-hijri:"iYYYY/iMM/iDD"
-};
-
-const names={
-jalali:"شمسی",
-gregorian:"میلادی",
-hijri:"قمری"
-};
-
-function parseDate(value,type){
-const m=moment(value,formats[type],true);
-if(!m.isValid())return null;
-return m;
-}
-
+/* مناسبت‌های محدود ثبت‌شده */
 function getOccasion(date){
 const occasions={
 "01-01":"آغاز سال نو میلادی",
@@ -246,11 +320,12 @@ const occasions={
 "05-01":"روز جهانی کارگر",
 "12-25":"میلاد حضرت عیسی مسیح (ع)"
 };
+
 return occasions[date.slice(5)]||"";
 }
 
-async function convertDate(){
-const btn=document.getElementById("convertDate");
+/* دکمه تبدیل تاریخ */
+function convertDate(){
 const input=dateInput.value.trim();
 const from=source.value;
 const to=document.getElementById("targetCalendar").value;
@@ -259,133 +334,186 @@ if(!/^\d{4}\/\d{2}\/\d{2}$/.test(input)){
 return show("dateResult","تاریخ را کامل وارد کن. مثال: 1369/08/01",true);
 }
 
-btn.disabled=true;
-btn.textContent="در حال تبدیل...";
-
 try{
-await libraryReady;
+const values=input.split("/").map(Number);
 
-if(from==="jalali"&&typeof moment().jYear!=="function")
-throw new Error("افزونه شمسی فعال نشده است.");
-if(from==="hijri"&&typeof moment().iYear!=="function")
-throw new Error("افزونه قمری فعال نشده است.");
-if(to==="jalali"&&typeof moment().jYear!=="function")
-throw new Error("افزونه شمسی فعال نشده است.");
-if(to==="hijri"&&typeof moment().iYear!=="function")
-throw new Error("افزونه قمری فعال نشده است.");
+const gregorianDate=findGregorianDate(
+values[0],values[1],values[2],from
+);
 
-const date=parseDate(input,from);
-if(!date){
-return show("dateResult","این تاریخ معتبر نیست. سال، ماه و روز را بررسی کن.",true);
+if(!gregorianDate){
+return show(
+"dateResult",
+"این تاریخ معتبر نیست یا تقویم آن در مرورگر پشتیبانی نمی‌شود.",
+true
+);
 }
 
-const output=date.format(formats[to]);
-if(!output||output==="Invalid date")
-return show("dateResult","تبدیل تاریخ انجام نشد.",true);
+const output=formatCalendarDate(gregorianDate,to);
 
-const gregorian=date.format("YYYY-MM-DD");
-const utcDate=new Date(gregorian+"T12:00:00Z");
+const gregorian=
+gregorianDate.getUTCFullYear()+"-"+
+pad(gregorianDate.getUTCMonth()+1)+"-"+
+pad(gregorianDate.getUTCDate());
 
 const weekday=new Intl.DateTimeFormat(
-"fa-IR-u-ca-gregory",
-{weekday:"long",timeZone:"UTC"}
-).format(utcDate);
+"fa-IR",
+{
+weekday:"long",
+timeZone:"UTC"
+}
+).format(gregorianDate);
 
 const occasion=getOccasion(gregorian);
 
 let result=
-"تاریخ ورودی: "+input+" ("+names[from]+")\n"+
-"تاریخ تبدیل‌شده: "+output+" ("+names[to]+")\n"+
+"تاریخ ورودی: "+input+" ("+calendarNames[from]+")\n"+
+"تاریخ تبدیل‌شده: "+output+" ("+calendarNames[to]+")\n"+
+"تاریخ میلادی: "+gregorian+"\n"+
 "روز هفته: "+weekday;
 
-if(occasion)result+="\nمناسبت: "+occasion;
-else result+="\nمناسبت ثبت‌شده‌ای برای این روز نداریم.";
+if(occasion){
+result+="\nمناسبت: "+occasion;
+}else{
+result+="\nمناسبت ثبت‌شده‌ای برای این روز نداریم.";
+}
 
 show("dateResult",result);
 document.getElementById("dateResult").className="result success";
 
 }catch(error){
 console.error(error);
-show("dateResult","خطا: "+(error.message||"بارگذاری کتابخانه‌ها ناموفق بود.")+"\nاتصال اینترنت را بررسی کن و صفحه را دوباره باز کن.",true);
-}finally{
-btn.disabled=false;
-btn.textContent="تبدیل تاریخ";
+show(
+"dateResult",
+"خطا در تبدیل تاریخ: "+error.message,
+true
+);
 }
 }
 
-document.getElementById("convertDate").addEventListener("click",convertDate);
+document.getElementById("convertDate")
+.addEventListener("click",convertDate);
 
-/* درصد */
+/* ماشین حساب درصد */
 function calculatePercent(){
 const a=getNumber("percentBase");
 const b=getNumber("percentValue");
-if(!Number.isFinite(a)||!Number.isFinite(b))return show("percentResult","هر دو عدد را وارد کن.",true);
+
+if(!Number.isFinite(a)||!Number.isFinite(b)){
+return show("percentResult","هر دو عدد را وارد کن.",true);
+}
+
 show("percentResult",fmt(a*b/100));
 }
 
-/* تخفیف */
+/* ماشین حساب تخفیف */
 function calculateDiscount(){
 const price=getNumber("discountPrice");
 const percent=getNumber("discountPercent");
-if(!Number.isFinite(price)||!Number.isFinite(percent)||price<0||percent<0||percent>100)
+
+if(!Number.isFinite(price)||!Number.isFinite(percent)||
+price<0||percent<0||percent>100){
 return show("discountResult","قیمت و درصد تخفیف را درست وارد کن.",true);
-const discount=price*percent/100;
-show("discountResult","مبلغ تخفیف: "+fmt(discount)+" تومان\nقیمت نهایی: "+fmt(price-discount)+" تومان");
 }
 
-/* سود */
+const discount=price*percent/100;
+
+show(
+"discountResult",
+"مبلغ تخفیف: "+fmt(discount)+" تومان\n"+
+"قیمت نهایی: "+fmt(price-discount)+" تومان"
+);
+}
+
+/* ماشین حساب سود */
 function calculateProfit(){
 const buy=getNumber("buyPrice");
 const sell=getNumber("sellPrice");
-if(!Number.isFinite(buy)||!Number.isFinite(sell)||buy<0||sell<0)
+
+if(!Number.isFinite(buy)||!Number.isFinite(sell)||buy<0||sell<0){
 return show("profitResult","قیمت خرید و فروش را درست وارد کن.",true);
-const profit=sell-buy;
-const percent=buy>0?profit/buy*100:0;
-show("profitResult",(profit>=0?"سود: ":"زیان: ")+fmt(Math.abs(profit))+" تومان\nدرصد سود یا زیان: "+fmt(percent)+"٪");
 }
 
-/* مالیات */
+const profit=sell-buy;
+const percent=buy>0?profit/buy*100:0;
+
+show(
+"profitResult",
+(profit>=0?"سود: ":"زیان: ")+fmt(Math.abs(profit))+" تومان\n"+
+"درصد سود یا زیان: "+fmt(percent)+"٪"
+);
+}
+
+/* ماشین حساب مالیات */
 function calculateTax(){
 const amount=getNumber("taxAmount");
 const percent=getNumber("taxPercent");
-if(!Number.isFinite(amount)||!Number.isFinite(percent)||amount<0||percent<0)
+
+if(!Number.isFinite(amount)||!Number.isFinite(percent)||
+amount<0||percent<0){
 return show("taxResult","مبلغ و درصد مالیات را درست وارد کن.",true);
-const tax=amount*percent/100;
-show("taxResult","مبلغ مالیات: "+fmt(tax)+" تومان\nمبلغ همراه مالیات: "+fmt(amount+tax)+" تومان");
 }
 
-/* متر */
+const tax=amount*percent/100;
+
+show(
+"taxResult",
+"مبلغ مالیات: "+fmt(tax)+" تومان\n"+
+"مبلغ همراه مالیات: "+fmt(amount+tax)+" تومان"
+);
+}
+
+/* تبدیل متر */
 function calculateMeter(){
 const meter=getNumber("meterValue");
-if(!Number.isFinite(meter)||meter<0)return show("meterResult","مقدار متر را درست وارد کن.",true);
+
+if(!Number.isFinite(meter)||meter<0){
+return show("meterResult","مقدار متر را درست وارد کن.",true);
+}
+
 show("meterResult",fmt(meter*100)+" سانتی‌متر");
 }
 
-/* BMI */
+/* محاسبه BMI */
 function calculateBMI(){
 const weight=getNumber("weight");
 const height=getNumber("height");
-if(!Number.isFinite(weight)||!Number.isFinite(height)||weight<=0||height<=0)
+
+if(!Number.isFinite(weight)||!Number.isFinite(height)||
+weight<=0||height<=0){
 return show("bmiResult","وزن و قد را درست وارد کن.",true);
+}
+
 const bmi=weight/Math.pow(height/100,2);
 let status="";
+
 if(bmi<18.5)status="کمبود وزن";
 else if(bmi<25)status="محدوده معمول";
 else if(bmi<30)status="اضافه وزن";
 else status="چاقی";
-show("bmiResult","شاخص BMI: "+fmt(bmi)+"\nوضعیت تقریبی: "+status);
+
+show(
+"bmiResult",
+"شاخص BMI: "+fmt(bmi)+"\n"+
+"وضعیت تقریبی: "+status
+);
 }
 
-/* جداکننده سه‌رقمی */
+/* جداکننده سه‌رقمی اعداد */
 document.querySelectorAll(".number").forEach(input=>{
 input.addEventListener("input",()=>{
-let value=englishDigits(input.value).replace(/,/g,"").replace(/٬/g,"");
+let value=englishDigits(input.value)
+.replace(/,/g,"")
+.replace(/٬/g,"");
+
 if(value===""||value==="-"||value===".")return;
+
 const parts=value.split(".");
 parts[0]=parts[0].replace(/\B(?=(\d{3})+(?!\d))/g,",");
 input.value=parts.join(".");
 });
 });
 </script>
+
 </body>
 </html>
