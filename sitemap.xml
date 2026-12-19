@@ -1,6 +1,25 @@
+
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+
   <url>
     <loc>https://hesabchi24.ir/</loc>
   </url>
+
+  <url>
+    <loc>https://hesabchi24.ir/tabdil-tarikh/</loc>
+  </url>
+
+  <url>
+    <loc>https://hesabchi24.ir/mohasebe-takhfif/</loc>
+  </url>
+
+  <url>
+    <loc>https://hesabchi24.ir/mohasebe-tala/</loc>
+  </url>
+
+  <url>
+    <loc>https://hesabchi24.ir/mohasebe-vam/</loc>
+  </url>
+
 </urlset>
