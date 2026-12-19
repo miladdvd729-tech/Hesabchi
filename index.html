@@ -9,40 +9,47 @@
 <meta name="theme-color" content="#1746a2">
 <title>حسابچی | ابزارهای آنلاین فارسی و محاسبات طلا</title>
 <style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap');
 *{box-sizing:border-box}
-:root{--primary:#2563eb;--dark:#1746a2;--teal:#0d9488;--bg:#f4f7fc;--text:#17243b;--muted:#718096;--border:#e5eaf2}
-body{margin:0;background:var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif;line-height:1.9}
-header{position:relative;overflow:hidden;background:linear-gradient(125deg,#102b59,#1d4ed8 65%,#0d9488);color:white;text-align:center;padding:42px 18px 48px;border-radius:0 0 30px 30px}
-header:before,header:after{content:"";position:absolute;border-radius:50%;background:#ffffff12}
-header:before{width:230px;height:230px;top:-120px;right:-60px}
-header:after{width:180px;height:180px;bottom:-110px;left:-30px}
-header h1,header p{position:relative}
-header h1{margin:0;font-size:36px;font-weight:900;letter-spacing:-1px}
-header p{margin:8px 0 0;color:#dbeafe;font-size:15px}
-nav{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:18px auto 0;max-width:950px;position:relative}
-nav a{color:white;text-decoration:none;border:1px solid #ffffff55;background:#ffffff16;padding:6px 12px;border-radius:30px;font-size:12px}
-main{max-width:960px;margin:26px auto;padding:0 15px}
-.intro{text-align:center;color:#64748b;font-size:14px;margin:0 0 20px}
-.card{background:white;border:1px solid #e8edf5;border-radius:18px;padding:22px;margin-bottom:18px;box-shadow:0 8px 28px #1e3a8a0b}
-h2{font-size:19px;color:#183b72;margin:0 0 15px;padding-bottom:10px;border-bottom:1px solid #edf1f7}
-h3{font-size:15px;color:#244675;margin:16px 0 8px}
-label{display:block;font-size:13px;font-weight:bold;margin:12px 0 6px;color:#34445f}
-input,select{width:100%;padding:12px 13px;border:1px solid #dce4f0;border-radius:11px;font-size:15px;background:#fbfcff;color:#17243b;font-family:inherit;outline:none}
-input:focus,select:focus{border-color:var(--primary);box-shadow:0 0 0 4px #2563eb16;background:white}
-button{width:100%;padding:12px 16px;border:0;border-radius:11px;background:linear-gradient(110deg,var(--primary),var(--dark));color:white;font-size:15px;font-family:inherit;font-weight:bold;margin-top:14px;cursor:pointer}
-button:hover{filter:brightness(1.07)}
-button.secondary{background:#eaf1ff;color:#1746a2;box-shadow:none}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.result{background:#f1f6ff;border:1px solid #e0eaff;border-radius:12px;padding:13px;margin-top:13px;min-height:44px;white-space:pre-line;overflow-wrap:anywhere;color:#23416d;font-size:14px}
-.result.success{background:#ecfdf5;border-color:#c8f2df;color:#087653;font-weight:bold}
-.result.error{background:#fff1f2;border-color:#fecdd3;color:#be123c}
-.small{font-size:12px;color:var(--muted);margin:7px 0 0}
-.note{background:#fff9e9;border:1px solid #f4e3b2;border-radius:11px;padding:11px;font-size:12px;color:#76551a;margin-top:12px}
-.gold-source{display:inline-block;margin-top:10px;color:#1746a2;font-size:12px;font-weight:bold}
+:root{--primary:#4169f5;--primary2:#6b5cff;--dark:#101b3c;--teal:#13b8a6;--bg:#f4f6fc;--text:#17213d;--muted:#75809a;--border:#e6eaf4;--shadow:0 18px 55px rgba(27,44,100,.08)}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:radial-gradient(ellipse at 10% 5%,rgba(107,92,255,.07),transparent 30%),radial-gradient(ellipse at 90% 25%,rgba(19,184,166,.07),transparent 28%),var(--bg);color:var(--text);font-family:'Vazirmatn',Tahoma,Arial,sans-serif;line-height:1.9}
+header{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(125deg,#0b1533 0%,#172b68 48%,#3b4fe0 78%,#087e91 130%);color:#fff;text-align:center;padding:58px 18px 54px;border-radius:0 0 38px 38px;box-shadow:0 18px 55px rgba(19,39,103,.2)}
+header:before{content:"";position:absolute;z-index:-1;width:420px;height:420px;right:-130px;top:-240px;border-radius:50%;background:radial-gradient(circle,rgba(100,185,255,.34),rgba(100,185,255,0) 68%)}
+header:after{content:"";position:absolute;z-index:-1;width:390px;height:390px;left:-120px;bottom:-260px;border-radius:50%;background:radial-gradient(circle,rgba(30,232,201,.24),rgba(30,232,201,0) 70%)}
+header h1{margin:0;font-size:clamp(34px,6vw,52px);font-weight:900;letter-spacing:-1.5px;text-shadow:0 5px 25px #07122b66}
+header p{margin:10px 0 0;color:#dce7ff;font-size:clamp(14px,2vw,17px);font-weight:500}
+nav{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin:25px auto 0;max-width:950px;position:relative}
+nav a{color:#f7faff;text-decoration:none;border:1px solid #ffffff3d;background:#ffffff16;padding:8px 16px;border-radius:30px;font-size:13px;font-weight:600;backdrop-filter:blur(12px);transition:.2s ease}
+nav a:hover{background:#ffffff30;transform:translateY(-2px);border-color:#ffffff80}
+main{max-width:1040px;margin:34px auto;padding:0 18px}
+.intro{text-align:center;color:#697590;font-size:15px;margin:0 auto 25px;max-width:700px}
+.card{position:relative;background:rgba(255,255,255,.94);border:1px solid rgba(226,232,245,.95);border-radius:24px;padding:27px;margin-bottom:22px;box-shadow:var(--shadow);overflow:hidden;transition:box-shadow .25s ease,transform .25s ease}
+.card:hover{box-shadow:0 22px 65px rgba(27,44,100,.11)}
+h2{display:flex;align-items:center;gap:10px;font-size:21px;color:#172d62;margin:0 0 19px;padding-bottom:13px;border-bottom:1px solid #edf0f7;font-weight:800}
+h3{font-size:16px;color:#263c70;margin:23px 0 10px;font-weight:800}
+label{display:block;font-size:13px;font-weight:700;margin:13px 0 7px;color:#35415f}
+input,select{width:100%;min-height:48px;padding:11px 14px;border:1px solid #dfe5f1;border-radius:13px;font-size:15px;background:#fbfcff;color:#17243b;font-family:inherit;outline:none;transition:border-color .2s,box-shadow .2s,background .2s}
+input:hover,select:hover{border-color:#bdc9e5}
+input:focus,select:focus{border-color:var(--primary);box-shadow:0 0 0 4px rgba(65,105,245,.12);background:#fff}
+button{width:100%;min-height:48px;padding:12px 18px;border:0;border-radius:13px;background:linear-gradient(110deg,var(--primary),var(--primary2));color:#fff;font-size:15px;font-family:inherit;font-weight:800;margin-top:15px;cursor:pointer;box-shadow:0 8px 20px rgba(65,105,245,.2);transition:transform .2s,filter .2s,box-shadow .2s}
+button:hover{filter:brightness(1.06);transform:translateY(-2px);box-shadow:0 12px 24px rgba(65,105,245,.25)}
+button:active{transform:translateY(0)}
+button.secondary{background:#edf2ff;color:#2948a5;box-shadow:none}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.result{background:linear-gradient(135deg,#f3f6ff,#f7f9ff);border:1px solid #e3eaff;border-radius:15px;padding:15px;margin-top:14px;min-height:48px;white-space:pre-line;overflow-wrap:anywhere;color:#29416f;font-size:14px}
+.result.success{background:linear-gradient(135deg,#edfcf6,#f4fffb);border-color:#c9f0df;color:#087653;font-weight:700}
+.result.error{background:#fff3f4;border-color:#ffd4d9;color:#b4233b}
+.small{font-size:12px;color:var(--muted);margin:8px 0 0;line-height:1.9}
+.note{background:linear-gradient(120deg,#fff9e9,#fffdf5);border:1px solid #f3e5b9;border-radius:14px;padding:13px 15px;font-size:12px;color:#76551a;margin-top:14px}
+.gold-source{display:inline-flex;margin-top:12px;color:#3156c9;font-size:12px;font-weight:800;text-decoration:none}
+.gold-source:hover{text-decoration:underline}
 .tool-nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
-.tool-nav a{background:#eaf1ff;color:#1746a2;text-decoration:none;padding:6px 10px;border-radius:20px;font-size:12px}
-footer{text-align:center;color:#8290a5;padding:25px 15px;font-size:12px}
-@media(max-width:600px){header{padding:32px 14px 38px;border-radius:0 0 22px 22px}header h1{font-size:30px}main{margin:16px auto;padding:0 11px}.card{padding:16px;border-radius:15px;margin-bottom:13px}h2{font-size:17px}.grid{grid-template-columns:1fr}input,select{font-size:16px}}
+.tool-nav a{background:#edf2ff;color:#2948a5;text-decoration:none;padding:7px 12px;border-radius:20px;font-size:12px;font-weight:700}
+footer{text-align:center;color:#8791a8;padding:30px 15px 38px;font-size:12px}
+.talasanj-widget{margin-top:12px;min-height:70px}
+@media(max-width:650px){header{padding:42px 14px 40px;border-radius:0 0 26px 26px}header h1{font-size:34px}main{margin:20px auto;padding:0 12px}.card{padding:18px;border-radius:19px;margin-bottom:15px}h2{font-size:18px}h3{font-size:15px;margin-top:20px}.grid{grid-template-columns:1fr;gap:8px}input,select{font-size:16px}.intro{font-size:13px;margin-bottom:18px}nav{gap:7px}nav a{font-size:12px;padding:7px 11px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
 </style>
 </head>
 <body>
