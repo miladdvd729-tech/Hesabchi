@@ -77,6 +77,11 @@ button.secondary{background:#e8f0ff;color:#174ca8;box-shadow:none}
 .gold-source{display:inline-flex;margin-top:10px;color:#2459ba;font-size:12px;font-weight:900;text-decoration:none}
 .tool-nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
 .tool-nav a{background:#e8f0ff;color:#214b9b;text-decoration:none;padding:7px 11px;border-radius:12px;font-size:11px;font-weight:800}
+.gold-calculator-link{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 18px;padding:15px 17px;border:1px solid #c8dcff;border-radius:17px;background:linear-gradient(110deg,#eaf3ff,#f7faff);color:#174a9e;text-decoration:none;box-shadow:0 5px 15px #1b5db00d;transition:.2s}
+.gold-calculator-link:hover{transform:translateY(-2px);border-color:#7eafff;background:#e4efff}
+.gold-calculator-link strong{display:block;font-size:14px;font-weight:900}
+.gold-calculator-link small{display:block;font-size:11px;color:#627ba7;margin-top:3px}
+.gold-calculator-link .arrow{font-size:24px;color:#1768dc}
 #gold-live{grid-column:1}#gold-tools{grid-column:2}#general{grid-column:1}#date-tool{grid-column:2}
 .talasanj-widget{margin-top:10px;min-height:70px}
 footer{margin-top:22px;text-align:center;color:#e0eaff;padding:25px 15px 32px;font-size:12px;background:linear-gradient(110deg,#03133e,#0a347e,#061a4b)}
@@ -84,7 +89,6 @@ footer a{color:#fff}
 @media(max-width:900px){.top-nav{gap:13px}.top-search{width:170px}.hero-art{opacity:.55}.shortcuts{grid-template-columns:repeat(3,1fr);padding:0 14px}.hero{min-height:430px}}
 @media(max-width:650px){.site-top{padding:9px 12px;flex-wrap:wrap;gap:8px}.brand{font-size:21px}.brand-mark{width:36px;height:36px;font-size:20px}.top-nav{order:3;width:100%;justify-content:space-around;gap:6px}.top-nav a{font-size:11px}.top-tools{margin-right:auto}.top-search{display:none}.top-clock{min-width:112px}.hero{padding:29px 13px 17px;min-height:435px}.hero h1{font-size:47px}.hero-sub{font-size:16px}.hero-note{font-size:11px}.hero-art{bottom:98px;width:100px;height:110px;opacity:.45}.hero-art.robot{left:-8px}.hero-art.gold{right:-8px}.robot-emoji{font-size:82px}.gold-art{font-size:70px}.hero-search{height:51px;font-size:12px}.shortcuts{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:24px;padding:0}.shortcut{min-height:67px;border-radius:14px}.shortcut .emoji{font-size:21px}.shortcut strong{font-size:10px}main{display:grid;grid-template-columns:1fr;padding:0 11px;gap:12px;margin-top:14px}.intro{grid-column:1}.card,#gold-live,#gold-tools,#general,#date-tool{grid-column:1;padding:17px;border-radius:20px;margin:0}h2{font-size:17px}h3{font-size:15px;margin-top:20px}.grid{grid-template-columns:1fr;gap:7px}input,select{font-size:16px}.result{font-size:12px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
-
 </style>
 </head>
 <body>
@@ -109,7 +113,7 @@ footer a{color:#fff}
     <div class="hero-search-wrap"><span class="hero-search-icon">⌕</span><input id="heroSearch" class="hero-search" type="search" placeholder="نام ابزار مورد نظر را جستجو کنید..."></div>
   </div>
   <div class="shortcuts">
-    <a class="shortcut" href="#gold-live"><span class="emoji">🪙</span><strong>قیمت طلا</strong></a>
+    <a class="shortcut" href="/gold-calculator.html"><span class="emoji">🪙</span><strong>محاسبه قیمت طلا</strong></a>
     <a class="shortcut" href="#gold-tools"><span class="emoji">💎</span><strong>ابزار طلا و فلزات</strong></a>
     <a class="shortcut" href="#general"><span class="emoji">🧮</span><strong>محاسبات عمومی</strong></a>
     <a class="shortcut" href="#date-tool"><span class="emoji">🗓️</span><strong>تبدیل تاریخ</strong></a>
@@ -133,6 +137,15 @@ footer a{color:#fff}
 
 <section class="card" id="gold-tools">
 <h2>⚖️ ابزارهای طلا و فلزات گران‌بها</h2>
+
+<a class="gold-calculator-link" href="/gold-calculator.html">
+  <span>
+    <strong>🪙 محاسبه قیمت نهایی طلا با اجرت و مالیات</strong>
+    <small>محاسبه آنلاین قیمت طلا با وزن، اجرت، سود و مالیات</small>
+  </span>
+  <span class="arrow">←</span>
+</a>
+
 <h3>تبدیل واحد وزن</h3>
 <div class="grid">
 <div><label>مقدار</label><input id="goldWeight" class="number" inputmode="decimal" placeholder="مثلاً 2.5"></div>
