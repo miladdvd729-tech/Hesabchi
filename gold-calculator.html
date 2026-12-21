@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>محاسبه قیمت طلا با اجرت و مالیات ۱۴۰۵ | حسابچی</title>
+<meta name="description" content="محاسبه آنلاین قیمت نهایی طلای ۱۸ عیار با اجرت ساخت، سود فروشنده و مالیات ارزش افزوده سال ۱۴۰۵؛ رایگان و دقیق با حسابچی.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://hesabchi24.ir/gold-calculator.html">
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Tahoma,Arial,sans-serif;
+ background:#f4f6fb;
+ color:#17243a;
+ line-height:1.9;
+}
+header{
+ background:linear-gradient(120deg,#102b50,#1767a9);
+ color:white;
+ padding:25px 18px 35px;
+ text-align:center;
+}
+header a{color:white;text-decoration:none}
+.logo{font-size:25px;font-weight:bold}
+header p{font-size:13px;color:#d9e8f8}
+.container{max-width:850px;margin:25px auto;padding:0 15px}
+.card{
+ background:white;
+ border-radius:20px;
+ padding:23px;
+ margin-bottom:18px;
+ box-shadow:0 8px 30px #152d4b0d;
+ border:1px solid #e9edf4;
+}
+h1{font-size:23px;margin:0 0 8px}
+h2{font-size:19px;margin-top:0}
+.subtitle{color:#718096;font-size:13px}
+.grid{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:15px;
+}
+label{display:block;font-size:13px;font-weight:bold;margin-bottom:7px}
+input{
+ width:100%;
+ padding:13px;
+ border:1px solid #dce3ed;
+ border-radius:12px;
+ font-size:15px;
+ outline:none;
+ background:#fbfcfe;
+ color:#17243a;
+}
+input:focus{border-color:#2678c5;box-shadow:0 0 0 3px #2678c51a}
+.unit{font-size:11px;color:#8591a3;margin-top:5px}
+button{
+ border:0;
+ border-radius:12px;
+ padding:14px 20px;
+ cursor:pointer;
+ font-size:14px;
+ font-weight:bold;
+}
+.main-btn{
+ width:100%;
+ margin-top:20px;
+ color:white;
+ background:linear-gradient(120deg,#1765ac,#258cdb);
+}
+.reset-btn{background:#edf2f8;color:#334b67}
+.result{
+ background:linear-gradient(140deg,#102d51,#1766a8);
+ color:white;
+ border-radius:18px;
+ padding:22px;
+ margin-top:20px;
+}
+.result-title{font-size:13px;color:#d6e8fa}
+.total{
+ font-size:30px;
+ font-weight:bold;
+ margin:7px 0;
+ overflow-wrap:anywhere;
+}
+.result small{color:#c7d9ec}
+.row-result{
+ display:flex;
+ justify-content:space-between;
+ gap:10px;
+ padding:11px 0;
+ border-bottom:1px solid #edf0f5;
+ font-size:13px;
+}
+.row-result:last-child{border:0}
+.row-result strong{direction:ltr;white-space:nowrap}
+.notice{
+ background:#fff8e9;
+ border:1px solid #f3e2bd;
+ border-radius:12px;
+ padding:13px;
+ color:#765a23;
+ font-size:12px;
+ margin-top:15px;
+}
+.faq{padding:12px 0;border-bottom:1px solid #edf0f5}
+.faq:last-child{border:0}
+.faq strong{font-size:14px}
+.faq p{font-size:13px;color:#64748b;margin:5px 0}
+footer{text-align:center;padding:25px;color:#8794a5;font-size:12px}
+footer a{color:#2678c5;text-decoration:none}
+@media(max-width:550px){
+ .grid{grid-template-columns:1fr}
+ .card{padding:18px}
+ h1{font-size:20px}
+ .total{font-size:25px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <a href="/" class="logo">حسابچی</a>
+ <p>ابزارهای هوشمند و رایگان آنلاین</p>
+</header>
+
+<main class="container">
+
+<section class="card">
+ <h1>محاسبه قیمت طلا با اجرت و مالیات</h1>
+ <p class="subtitle">
+ قیمت نهایی طلای ۱۸ عیار را با وارد کردن وزن، قیمت روز، اجرت و سود فروشنده محاسبه کنید.
+ </p>
+</section>
+
+<section class="card">
+ <h2>اطلاعات خرید طلا</h2>
+
+ <div class="grid">
+
+  <div>
+   <label for="weight">وزن طلا (گرم)</label>
+   <input id="weight" type="text" inputmode="decimal" placeholder="مثلاً 5.5" value="1">
+  </div>
+
+  <div>
+   <label for="price">قیمت هر گرم طلای ۱۸ عیار (تومان)</label>
+   <input id="price" type="text" inputmode="numeric" placeholder="مثلاً 15000000">
+  </div>
+
+  <div>
+   <label for="wage">اجرت ساخت (درصد)</label>
+   <input id="wage" type="number" min="0" max="1000" step="0.1" value="10">
+  </div>
+
+  <div>
+   <label for="profit">سود فروشنده (درصد)</label>
+   <input id="profit" type="number" min="0" max="1000" step="0.1" value="7">
+  </div>
+
+  <div>
+   <label for="commission">حق‌العمل (تومان)</label>
+   <input id="commission" type="text" inputmode="numeric" value="0">
+   <div class="unit">در صورت وجود وارد کنید.</div>
+  </div>
+
+  <div>
+   <label for="tax">مالیات ارزش افزوده (درصد)</label>
+   <input id="tax" type="number" min="0" max="100" step="0.1" value="10">
+   <div class="unit">نرخ پیش‌فرض سال ۱۴۰۵</div>
+  </div>
+
+ </div>
+
+ <button class="main-btn" onclick="calculate()">محاسبه قیمت نهایی طلا</button>
+ <button class="reset-btn" style="width:100%;margin-top:10px" onclick="resetForm()">پاک کردن اطلاعات</button>
+
+ <div id="result" style="display:none">
+
+  <div class="result">
+   <div class="result-title">مبلغ نهایی قابل پرداخت</div>
+   <div class="total" id="total">۰ تومان</div>
+   <small>شامل اصل طلا، اجرت، سود و مالیات</small>
+  </div>
+
+  <div class="card" style="margin-top:15px;box-shadow:none;background:#fbfcfe">
+   <h2>جزئیات محاسبه</h2>
+
+   <div class="row-result">
+    <span>ارزش طلای خام</span>
+    <strong id="goldValue"></strong>
+   </div>
+
+   <div class="row-result">
+    <span>اجرت ساخت</span>
+    <strong id="wageValue"></strong>
+   </div>
+
+   <div class="row-result">
+    <span>سود فروشنده</span>
+    <strong id="profitValue"></strong>
+   </div>
+
+   <div class="row-result">
+    <span>حق‌العمل</span>
+    <strong id="commissionValue"></strong>
+   </div>
+
+   <div class="row-result">
+    <span>مبلغ مشمول مالیات</span>
+    <strong id="taxBase"></strong>
+   </div>
+
+   <div class="row-result">
+    <span>مالیات ارزش افزوده</span>
+    <strong id="taxValue"></strong>
+   </div>
+
+   <div class="row-result">
+    <strong>مبلغ نهایی</strong>
+    <strong id="finalValue"></strong>
+   </div>
+
+  </div>
+
+  <div class="notice">
+   مالیات در این محاسبه فقط روی اجرت، سود فروشنده و حق‌العمل واردشده اعمال می‌شود؛ اصل طلای خام معاف در نظر گرفته شده است.
+  </div>
+
+ </div>
+
+</section>
+
+<section class="card">
+ <h2>نحوه محاسبه قیمت طلا چگونه است؟</h2>
+ <p style="font-size:13px;color:#58677c">
+ ابتدا وزن طلا در قیمت هر گرم ضرب می‌شود. سپس اجرت ساخت و سود فروشنده محاسبه می‌شوند. مالیات ارزش افزوده نیز روی اجرت، سود و حق‌العمل اعمال شده و در پایان به قیمت طلا اضافه می‌شود.
+ </p>
+
+ <h2>سؤالات متداول</h2>
+
+ <div class="faq">
+  <strong>آیا اصل طلا مشمول مالیات است؟</strong>
+  <p>خیر. اصل طلای به‌کاررفته در مصنوعات طلا از مالیات ارزش افزوده معاف است.</p>
+ </div>
+
+ <div class="faq">
+  <strong>مالیات طلا در سال ۱۴۰۵ چند درصد است؟</strong>
+  <p>۱۰ درصد برای اجرت ساخت، سود فروشنده و حق‌العمل مشمول.</p>
+ </div>
+
+ <div class="faq">
+  <strong>اجرت ساخت طلا چگونه محاسبه می‌شود؟</strong>
+  <p>در این ابزار اجرت به‌صورت درصدی از ارزش طلای خام محاسبه می‌شود.</p>
+ </div>
+
+ <div class="faq">
+  <strong>آیا این محاسبه رایگان است؟</strong>
+  <p>بله، استفاده از ماشین‌حساب قیمت طلا در حسابچی رایگان است.</p>
+ </div>
+</section>
+
+</main>
+
+<footer>
+ <a href="/">صفحه اصلی حسابچی</a>
+ <p>حسابچی؛ ابزارهای رایگان و هوشمند فارسی</p>
+</footer>
+
+<script>
+function numberValue(id){
+ const raw=document.getElementById(id).value
+ .replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d))
+ .replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d))
+ .replace(/[,،٬\s]/g,"")
+ .replace(/٫/g,".");
+ return Number(raw);
+}
+
+function money(value){
+ return Math.round(value).toLocaleString("fa-IR")+" تومان";
+}
+
+function calculate(){
+
+ const weight=numberValue("weight");
+ const price=numberValue("price");
+ const wageRate=numberValue("wage");
+ const profitRate=numberValue("profit");
+ const commission=numberValue("commission");
+ const taxRate=numberValue("tax");
+
+ const fields=[weight,price,wageRate,profitRate,commission,taxRate];
+
+ if(fields.some(v=>!Number.isFinite(v)||v<0) ||
+ weight===0 || price===0 ||
+ wageRate>1000 || profitRate>1000 || taxRate>100){
+  alert("لطفاً اطلاعات را به‌درستی وارد کنید.");
+  return;
+ }
+
+ const gold=weight*price;
+ const wage=gold*wageRate/100;
+ const profit=(gold+wage)*profitRate/100;
+ const taxBase=wage+profit+commission;
+ const tax=taxBase*taxRate/100;
+ const total=gold+wage+profit+commission+tax;
+
+ document.getElementById("goldValue").textContent=money(gold);
+ document.getElementById("wageValue").textContent=money(wage);
+ document.getElementById("profitValue").textContent=money(profit);
+ document.getElementById("commissionValue").textContent=money(commission);
+ document.getElementById("taxBase").textContent=money(taxBase);
+ document.getElementById("taxValue").textContent=money(tax);
+ document.getElementById("finalValue").textContent=money(total);
+ document.getElementById("total").textContent=money(total);
+
+ document.getElementById("result").style.display="block";
+ document.getElementById("result").scrollIntoView({
+  behavior:"smooth",block:"nearest"
+ });
+}
+
+function resetForm(){
+ document.getElementById("weight").value="1";
+ document.getElementById("price").value="";
+ document.getElementById("wage").value="10";
+ document.getElementById("profit").value="7";
+ document.getElementById("commission").value="0";
+ document.getElementById("tax").value="10";
+ document.getElementById("result").style.display="none";
+}
+</script>
+
+</body>
+</html>
