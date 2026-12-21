@@ -1,202 +1,430 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-<!-- Google tag (gtag.js) - Google Analytics -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-DNF0LC13V4"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-DNF0LC13V4');
-</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="google-site-verification" content="23dwxj9fES18cn68SoOxEht27_WL80i0WLL1N4B25ag">
 <meta name="google-site-verification" content="Y3-g3kIOgnrDPq7Gs5u-DLYZvaaCj3F8gvvecXfiRP8">
-<meta name="description" content="حسابچی؛ ابزارهای رایگان آنلاین فارسی برای تبدیل تاریخ، محاسبات مالی، سن، وام، تبدیل واحد و محاسبات طلا و فلزات گران‌بها.">
-<meta name="theme-color" content="#1746a2">
-<title>حسابچی | ابزارهای آنلاین فارسی و محاسبات طلا</title>
-<style>
-@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap');
-*{box-sizing:border-box}
-:root{--navy:#061c55;--navy2:#0a347e;--blue:#1268e8;--cyan:#25c9ff;--gold:#ffca45;--green:#00a77b;--ink:#11275b;--muted:#66779d;--line:#dce7ff;--paper:#edf3ff;--shadow:0 12px 32px rgba(22,67,145,.13)}
-html{scroll-behavior:smooth;scroll-padding-top:18px}
-body{margin:0;background:linear-gradient(180deg,#e9f1ff 0,#f6f8ff 55%,#e9f0ff 100%);color:var(--ink);font-family:'Vazirmatn',Tahoma,Arial,sans-serif;line-height:1.85}
-.site-top{height:auto;min-height:72px;padding:10px max(22px,calc((100% - 1400px)/2));display:flex;align-items:center;justify-content:space-between;gap:20px;background:linear-gradient(110deg,#03133e,#082c72 58%,#061a4b);color:white;border-bottom:1px solid #65baff55;box-shadow:0 5px 22px #061b4c35}
-.brand{display:flex;align-items:center;gap:11px;color:#fff;text-decoration:none;font-size:26px;font-weight:900;white-space:nowrap}
-.brand-mark{display:grid;place-items:center;width:43px;height:43px;border-radius:12px;background:linear-gradient(145deg,#8bdcff,#1872ff);border:1px solid #c8efff;box-shadow:0 5px 16px #009dff55;font-size:24px}
-.top-nav{display:flex;align-items:center;justify-content:center;gap:27px}
-.top-nav a{color:#dbeaff;text-decoration:none;font-size:13px;font-weight:700;white-space:nowrap}
-.top-nav a:hover,.top-nav a.active{color:#ffd34f}
-.top-tools{display:flex;align-items:center;gap:10px}
-.top-search{width:230px;min-height:42px;border-radius:25px;border:1px solid #80aaff66;background:#ffffff12;color:#fff;padding:8px 15px;font-family:inherit;font-size:12px}
-.top-search::placeholder{color:#c7d7f4}
-.top-clock{min-width:130px;text-align:center;padding:5px 12px;border:1px solid #7baaff55;border-radius:13px;background:linear-gradient(145deg,#ffffff1c,#ffffff08);line-height:1.4}
-.top-clock strong{display:block;color:white;font-size:16px;direction:ltr;font-variant-numeric:tabular-nums}
-.top-clock span{display:block;color:#b9d1ff;font-size:10px}
-.hero{position:relative;isolation:isolate;overflow:hidden;min-height:390px;padding:34px 20px 20px;text-align:center;color:#fff;background:radial-gradient(ellipse at 50% 40%,#1262c8 0,#08347f 48%,#031746 100%);border-bottom:4px solid #177dff;box-shadow:inset 0 -18px 35px #00133d55}
-.hero:before{content:"";position:absolute;inset:0;z-index:-1;opacity:.25;background-image:linear-gradient(#4bbdff20 1px,transparent 1px),linear-gradient(90deg,#4bbdff20 1px,transparent 1px);background-size:38px 38px;mask-image:linear-gradient(transparent,#000 20%,#000 85%,transparent)}
-.hero:after{content:"";position:absolute;z-index:-1;left:0;right:0;bottom:0;height:100px;background:linear-gradient(transparent,#0b4dbb66);border-top:1px solid #4bbdff25}
-.hero-copy{position:relative;z-index:2;max-width:760px;margin:0 auto}
-.hero h1{font-size:clamp(43px,6vw,72px);line-height:1.2;font-weight:900;margin:0;text-shadow:0 5px 0 #092b72,0 12px 30px #00133d;letter-spacing:-2px}
-.hero-sub{font-size:clamp(16px,2.4vw,24px);font-weight:900;color:#f6fbff;margin:8px 0 3px}
-.hero-sub b{color:#ffd15a}
-.hero-note{font-size:13px;color:#d4e7ff;margin:6px 0 17px}
-.hero-search-wrap{position:relative;max-width:560px;margin:0 auto}
-.hero-search{width:100%;height:56px;padding:10px 54px 10px 18px;border:2px solid #cfe5ff;border-radius:18px;background:linear-gradient(180deg,#fff,#eaf2ff);color:#163d8b;font-family:inherit;font-size:14px;box-shadow:0 10px 28px #001b584d}
-.hero-search::placeholder{color:#8da2ca}
-.hero-search-icon{position:absolute;right:19px;top:14px;font-size:22px;color:#1255bd}
-.hero-art{position:absolute;z-index:1;bottom:68px;width:clamp(145px,20vw,255px);height:250px;display:grid;place-items:center;pointer-events:none}
-.hero-art.robot{left:max(1%,calc((100% - 1350px)/2));}
-.hero-art.gold{right:max(1%,calc((100% - 1350px)/2));}
-.robot-emoji{font-size:clamp(105px,15vw,190px);filter:drop-shadow(0 10px 14px #00103b99);transform:rotate(-7deg)}
-.gold-art{font-size:clamp(80px,11vw,135px);filter:drop-shadow(0 12px 12px #00103b99)}
-.chart-glow{position:absolute;inset:10% 0 auto;height:70%;opacity:.42;border-top:2px solid #25c9ff;transform:skewY(-18deg);filter:drop-shadow(0 0 8px #2bcfff)}
-.shortcuts{position:relative;z-index:3;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;max-width:1200px;margin:26px auto 0}
-.shortcut{min-height:78px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:#fff;text-decoration:none;border:1px solid #93c5ff88;border-radius:20px;background:linear-gradient(145deg,#ffffff20,#071d5a99);box-shadow:inset 0 1px #ffffff38,0 7px 18px #00143d55;transition:.2s}
-.shortcut:hover{transform:translateY(-4px);background:linear-gradient(145deg,#ffffff38,#124aa0)}
-.shortcut .emoji{font-size:25px;line-height:1.25}.shortcut strong{font-size:12px}
+<meta name="description" content="حسابچی؛ مجموعه ابزارهای رایگان آنلاین فارسی برای محاسبه قیمت طلا، تبدیل تاریخ، محاسبات مالی، سن، وام و تبدیل واحد.">
+<meta name="theme-color" content="#f5f2ff">
+<title>حسابچی | ابزارهای هوشمند و رایگان آنلاین</title>
 
-/* کارت ویژه محاسبه قیمت طلا */
-.gold-feature-wrap{max-width:1364px;margin:24px auto 8px;padding:0 18px}
-.gold-feature{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:150px;padding:25px 32px;border:1px solid #e6bd55;border-radius:25px;background:linear-gradient(110deg,#061943 0%,#103d82 57%,#785015 100%);box-shadow:0 14px 35px #0b28652b;color:white;text-decoration:none;transition:transform .25s,box-shadow .25s}
-.gold-feature:before{content:"";position:absolute;z-index:-1;width:300px;height:300px;border:1px solid #ffe49a30;border-radius:50%;right:25%;top:-190px;box-shadow:0 0 0 25px #ffe49a0b,0 0 0 55px #ffe49a08}
-.gold-feature:after{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(100deg,transparent 30%,#ffffff09 55%,transparent 80%);pointer-events:none}
-.gold-feature:hover{transform:translateY(-4px);box-shadow:0 19px 42px #0b286544}
-.gold-feature-content{display:flex;align-items:center;gap:20px;min-width:0}
-.gold-feature-icon{display:grid;place-items:center;flex:0 0 78px;width:78px;height:78px;border:1px solid #ffdf8a99;border-radius:22px;background:linear-gradient(145deg,#ffdf8a30,#ffb72b12);font-size:43px;box-shadow:inset 0 1px #ffffff40,0 7px 20px #0002}
-.gold-feature-text strong{display:block;color:#ffdc83;font-size:clamp(17px,2vw,23px);font-weight:900;line-height:1.6}
-.gold-feature-text small{display:block;color:#e3edff;font-size:13px;margin-top:5px}
-.gold-feature-tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
-.gold-feature-tags span{padding:4px 10px;border:1px solid #ffffff30;border-radius:20px;background:#ffffff12;color:#fff2cf;font-size:10px}
-.gold-feature-action{display:flex;align-items:center;gap:10px;flex-shrink:0;padding:13px 19px;border-radius:14px;background:linear-gradient(110deg,#ffe7a4,#eeb83e);color:#422d06;font-size:13px;font-weight:900;box-shadow:0 6px 18px #0003}
-.gold-feature-action b{font-size:19px}
-main{max-width:1400px;margin:20px auto 0;padding:0 18px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}
-.intro{grid-column:1/-1;text-align:center;color:#536991;font-size:13px;margin:0 0 0}
-.card{position:relative;background:linear-gradient(145deg,#fff,#f2f6ff);border:1px solid #cfddfb;border-radius:27px;padding:23px;box-shadow:var(--shadow),inset 0 1px #fff;overflow:hidden}
-.card:before{content:"";position:absolute;inset:0 0 auto;height:5px;background:linear-gradient(90deg,#1b79f3,#58caff,#b5d7ff)}
-h2{display:flex;align-items:center;gap:10px;font-size:20px;color:#103c91;margin:0 0 17px;padding-bottom:12px;border-bottom:1px solid #e1eaff;font-weight:900}
-h3{font-size:16px;color:#214b9b;margin:24px 0 10px;font-weight:900}
-label{display:block;font-size:13px;font-weight:800;margin:13px 0 6px;color:#344d7e}
-input,select{width:100%;min-height:46px;padding:10px 13px;border:1px solid #d5e0f6;border-radius:13px;font-size:14px;background:#fff;color:#172e61;font-family:inherit;outline:none;transition:border-color .2s,box-shadow .2s}
-input:focus,select:focus{border-color:#3986f5;box-shadow:0 0 0 4px #3986f51b}
-button{width:100%;min-height:47px;padding:11px 16px;border:0;border-radius:14px;background:linear-gradient(110deg,#1679f2,#153fc4);color:#fff;font-size:14px;font-family:inherit;font-weight:900;margin-top:13px;cursor:pointer;box-shadow:0 7px 17px #1d5cd633;transition:.2s}
-button:hover{filter:brightness(1.08);transform:translateY(-2px)}
-button.secondary{background:#e8f0ff;color:#174ca8;box-shadow:none}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.result{background:linear-gradient(135deg,#f1f6ff,#eaf2ff);border:1px solid #d7e4ff;border-radius:14px;padding:14px;margin-top:12px;min-height:46px;white-space:pre-line;overflow-wrap:anywhere;color:#29416f;font-size:13px}
-.result.success{background:#eafaf5;border-color:#bfeada;color:#087653;font-weight:800}
-.result.error{background:#fff0f2;border-color:#ffcdd5;color:#b4233b}
-.small{font-size:11px;color:var(--muted);margin:7px 0 0;line-height:1.9}
-.note{background:linear-gradient(120deg,#fff8e4,#fffdf5);border:1px solid #f4df9e;border-radius:13px;padding:12px 14px;font-size:11px;color:#75551a;margin-top:13px}
-.gold-source{display:inline-flex;margin-top:10px;color:#2459ba;font-size:12px;font-weight:900;text-decoration:none}
-.tool-nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
-.tool-nav a{background:#e8f0ff;color:#214b9b;text-decoration:none;padding:7px 11px;border-radius:12px;font-size:11px;font-weight:800}
-.gold-calculator-link{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 18px;padding:15px 17px;border:1px solid #c8dcff;border-radius:17px;background:linear-gradient(110deg,#eaf3ff,#f7faff);color:#174a9e;text-decoration:none;box-shadow:0 5px 15px #1b5db00d;transition:.2s}
-.gold-calculator-link:hover{transform:translateY(-2px);border-color:#7eafff;background:#e4efff}
-.gold-calculator-link strong{display:block;font-size:14px;font-weight:900}
-.gold-calculator-link small{display:block;font-size:11px;color:#627ba7;margin-top:3px}
-.gold-calculator-link .arrow{font-size:24px;color:#1768dc}
-#gold-live{grid-column:1}#gold-tools{grid-column:2}#general{grid-column:1}#date-tool{grid-column:2}
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-DNF0LC13V4"></script>
+<script>
+window.dataLayer=window.dataLayer||[];
+function gtag(){dataLayer.push(arguments);}
+gtag('js',new Date());
+gtag('config','G-DNF0LC13V4');
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+:root{
+ --ink:#28345e;
+ --muted:#78819e;
+ --purple:#7664dc;
+ --blue:#659be9;
+ --pink:#e98bb9;
+ --gold:#e9b64d;
+ --green:#65b99a;
+ --bg:#f7f5ff;
+ --white:#fff;
+ --line:#eeeafb;
+ --shadow:0 12px 35px rgba(79,67,140,.09);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{
+ margin:0;
+ background:
+ radial-gradient(ellipse at 10% 5%,#f0e9ff 0,transparent 35%),
+ radial-gradient(ellipse at 90% 30%,#eaf5ff 0,transparent 35%),
+ #faf9ff;
+ color:var(--ink);
+ font-family:'Vazirmatn',Tahoma,sans-serif;
+ line-height:1.9;
+}
+a{color:inherit}
+button,input,select{font-family:inherit}
+.site-top{
+ max-width:1250px;
+ margin:18px auto 0;
+ padding:12px 20px;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:15px;
+ background:#ffffffd9;
+ border:1px solid #fff;
+ border-radius:22px;
+ box-shadow:var(--shadow);
+ backdrop-filter:blur(15px);
+}
+.brand{
+ display:flex;align-items:center;gap:10px;
+ color:#5f54bb;text-decoration:none;
+ font-size:23px;font-weight:900;
+ white-space:nowrap;
+}
+.brand-mark{
+ display:grid;place-items:center;
+ width:43px;height:43px;
+ border-radius:15px;
+ color:white;font-size:23px;
+ background:linear-gradient(145deg,#a997f5,#7062d6);
+ box-shadow:0 7px 15px #8c7ae744;
+}
+.top-nav{display:flex;align-items:center;gap:23px}
+.top-nav a{
+ text-decoration:none;color:#626b8a;
+ font-size:13px;font-weight:800;
+ transition:.2s;
+}
+.top-nav a:hover,.top-nav a.active{color:var(--purple)}
+.top-tools{display:flex;align-items:center;gap:10px}
+.top-search{
+ width:175px;min-height:40px;
+ border:1px solid var(--line);border-radius:14px;
+ padding:7px 12px;background:#faf9ff;
+ font-size:12px;
+}
+.top-clock{
+ min-width:118px;text-align:center;
+ padding:5px 10px;border-radius:13px;
+ background:#f3f0ff;line-height:1.5;
+}
+.top-clock strong{display:block;font-size:15px;color:#6257c4;direction:ltr}
+.top-clock span{display:block;font-size:10px;color:var(--muted)}
+.hero{
+ max-width:1250px;margin:18px auto 0;
+ padding:32px 28px 25px;
+ border-radius:30px;
+ background:linear-gradient(130deg,#f4efff,#edf6ff 55%,#fff3f8);
+ border:1px solid #fff;
+ box-shadow:var(--shadow);
+ overflow:hidden;
+ position:relative;
+}
+.hero:before,.hero:after{
+ content:"";position:absolute;border-radius:50%;
+ pointer-events:none;
+}
+.hero:before{width:260px;height:260px;background:#d9ceff55;top:-130px;right:-80px}
+.hero:after{width:220px;height:220px;background:#ffd8e855;bottom:-130px;left:-70px}
+.hero-inner{
+ position:relative;z-index:1;
+ display:grid;grid-template-columns:1.1fr .9fr;
+ align-items:center;gap:25px;
+}
+.hero-copy{text-align:right}
+.eyebrow{
+ display:inline-flex;align-items:center;gap:7px;
+ padding:5px 13px;border-radius:30px;
+ background:#fff;color:#7a69d3;
+ font-size:11px;font-weight:800;
+ border:1px solid #e8e1ff;
+}
+.hero h1{
+ margin:12px 0 0;font-size:clamp(38px,5vw,62px);
+ line-height:1.35;font-weight:900;color:#4f4b9e;
+}
+.hero-sub{font-size:clamp(16px,2vw,22px);font-weight:900;color:#58658d}
+.hero-sub b{color:#d77eac}
+.hero-note{font-size:13px;color:#78819e;margin:8px 0 18px}
+.hero-search-wrap{position:relative;max-width:530px}
+.hero-search{
+ width:100%;height:54px;padding:10px 48px 10px 15px;
+ border:1px solid #e5defb;border-radius:17px;
+ background:#fff;font-size:13px;
+ box-shadow:0 8px 20px #8272c414;
+}
+.hero-search-icon{position:absolute;right:17px;top:10px;font-size:22px;color:#8878d9}
+.hero-art{
+ min-height:250px;display:grid;place-items:center;
+ position:relative;
+}
+.hero-art img{
+ width:100%;max-width:420px;max-height:300px;
+ object-fit:contain;filter:drop-shadow(0 15px 20px #7265a322);
+}
+.hero-art-fallback{font-size:100px;display:none}
+.shortcuts{
+ display:grid;grid-template-columns:repeat(6,minmax(0,1fr));
+ gap:12px;margin:25px 0 0;position:relative;z-index:2;
+}
+.shortcut{
+ min-height:86px;padding:10px 6px;
+ display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+ text-decoration:none;border:1px solid #fff;border-radius:19px;
+ background:#ffffffc9;box-shadow:0 6px 18px #8272c411;
+ transition:.2s;
+}
+.shortcut:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.shortcut .emoji{font-size:27px;line-height:1.4}
+.shortcut strong{font-size:11px;color:#60688b}
+.shortcut:nth-child(1){background:#fff7e8}
+.shortcut:nth-child(2){background:#eef8ff}
+.shortcut:nth-child(3){background:#f2efff}
+.shortcut:nth-child(4){background:#fff0f6}
+.shortcut:nth-child(5){background:#effaf4}
+.shortcut:nth-child(6){background:#fff5ed}
+
+.gold-feature-wrap{max-width:1250px;margin:20px auto;padding:0 0}
+.gold-feature{
+ position:relative;overflow:hidden;
+ display:flex;align-items:center;justify-content:space-between;gap:15px;
+ padding:22px 27px;border-radius:24px;
+ text-decoration:none;color:#654719;
+ background:linear-gradient(110deg,#fff2d6,#ffebc1 55%,#fff8e9);
+ border:1px solid #f4dfb2;
+ box-shadow:0 10px 25px #c79c4518;
+ transition:.2s;
+}
+.gold-feature:hover{transform:translateY(-3px)}
+.gold-feature-content{display:flex;align-items:center;gap:17px}
+.gold-feature-icon{
+ width:65px;height:65px;flex-shrink:0;
+ display:grid;place-items:center;
+ border-radius:20px;background:#fff9eb;
+ font-size:34px;box-shadow:0 5px 15px #bd8c2820;
+}
+.gold-feature-text strong{display:block;font-size:18px;font-weight:900}
+.gold-feature-text small{display:block;font-size:12px;color:#947541;margin-top:3px}
+.gold-feature-tags{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}
+.gold-feature-tags span{
+ font-size:10px;padding:3px 9px;border-radius:20px;
+ background:#ffffffa8;color:#8c6a2b;
+}
+.gold-feature-action{
+ flex-shrink:0;padding:10px 16px;
+ background:#e9bd61;color:#563b0e;
+ border-radius:13px;font-size:12px;font-weight:900;
+}
+.gold-feature-action b{font-size:18px;margin-right:5px}
+main{
+ max-width:1250px;margin:20px auto;
+ padding:0;
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:17px;align-items:start;
+}
+.intro{grid-column:1/-1;text-align:center;color:#8a91aa;font-size:12px;margin:0 0 2px}
+.card{
+ background:#fff;border:1px solid #efecf8;
+ border-radius:23px;padding:22px;
+ box-shadow:var(--shadow);
+ overflow:hidden;
+}
+.card:before{
+ content:"";display:block;width:45px;height:5px;
+ border-radius:10px;background:linear-gradient(90deg,#9a8be9,#e9a6c8);
+ margin-bottom:13px;
+}
+h2{
+ display:flex;align-items:center;gap:9px;
+ margin:0 0 17px;padding-bottom:12px;
+ border-bottom:1px solid #f0eef8;
+ color:#5c58a6;font-size:19px;font-weight:900;
+}
+h3{font-size:15px;color:#6965b3;margin:23px 0 9px;font-weight:900}
+label{display:block;font-size:12px;font-weight:800;margin:12px 0 5px;color:#626b8a}
+input,select{
+ width:100%;min-height:45px;padding:9px 12px;
+ border:1px solid #e9e6f3;border-radius:12px;
+ background:#fff;color:#3e486d;font-size:14px;outline:none;
+ transition:.2s;
+}
+input:focus,select:focus{border-color:#9c8ce8;box-shadow:0 0 0 3px #a99bea20}
+button{
+ width:100%;min-height:46px;padding:10px 15px;
+ border:0;border-radius:13px;margin-top:12px;
+ background:linear-gradient(110deg,#8c7ce1,#6c8fe0);
+ color:#fff;font-size:13px;font-weight:900;cursor:pointer;
+ box-shadow:0 6px 15px #8174d52a;transition:.2s;
+}
+button:hover{filter:brightness(1.05);transform:translateY(-2px)}
+button.secondary{background:#f0edff;color:#7166c5;box-shadow:none}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.result{
+ background:#f7f6ff;border:1px solid #e9e6fa;
+ border-radius:13px;padding:13px;margin-top:11px;
+ min-height:45px;white-space:pre-line;overflow-wrap:anywhere;
+ color:#596486;font-size:12px;
+}
+.result.success{background:#edfaf4;border-color:#cceede;color:#257b58;font-weight:800}
+.result.error{background:#fff1f2;border-color:#ffd5da;color:#b43e54}
+.small{font-size:11px;color:#9299ae;margin:6px 0 0;line-height:1.9}
+.note{background:#fff8e9;border:1px solid #f6e5bb;border-radius:12px;padding:11px;font-size:11px;color:#886c36;margin-top:12px}
+.gold-source{display:inline-flex;margin-top:9px;color:#8b73c8;font-size:12px;font-weight:900;text-decoration:none}
+.tool-nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:15px}
+.tool-nav a{background:#f1efff;color:#6b60b8;text-decoration:none;padding:6px 10px;border-radius:10px;font-size:11px;font-weight:800}
+.gold-calculator-link{
+ display:flex;align-items:center;justify-content:space-between;gap:10px;
+ margin:0 0 17px;padding:14px;
+ border:1px solid #f4e3bf;border-radius:15px;
+ background:#fff9ed;color:#876529;text-decoration:none;transition:.2s;
+}
+.gold-calculator-link:hover{background:#fff2d8}
+.gold-calculator-link strong{display:block;font-size:13px;font-weight:900}
+.gold-calculator-link small{display:block;font-size:10px;color:#a38b5e;margin-top:3px}
+.gold-calculator-link .arrow{font-size:22px}
+#gold-live{grid-column:1}
+#gold-tools{grid-column:2}
+#general{grid-column:1}
+#date-tool{grid-column:2}
 .talasanj-widget{margin-top:10px;min-height:70px}
-footer{margin-top:22px;text-align:center;color:#e0eaff;padding:25px 15px 32px;font-size:12px;background:linear-gradient(110deg,#03133e,#0a347e,#061a4b)}
-footer a{color:#fff}
-@media(max-width:900px){.top-nav{gap:13px}.top-search{width:170px}.hero-art{opacity:.55}.shortcuts{grid-template-columns:repeat(3,1fr);padding:0 14px}.hero{min-height:430px}.gold-feature{padding:22px}.gold-feature-icon{flex-basis:65px;width:65px;height:65px;font-size:36px}}
-@media(max-width:650px){.site-top{padding:9px 12px;flex-wrap:wrap;gap:8px}.brand{font-size:21px}.brand-mark{width:36px;height:36px;font-size:20px}.top-nav{order:3;width:100%;justify-content:space-around;gap:6px}.top-nav a{font-size:11px}.top-tools{margin-right:auto}.top-search{display:none}.top-clock{min-width:112px}.hero{padding:29px 13px 17px;min-height:435px}.hero h1{font-size:47px}.hero-sub{font-size:16px}.hero-note{font-size:11px}.hero-art{bottom:98px;width:100px;height:110px;opacity:.45}.hero-art.robot{left:-8px}.hero-art.gold{right:-8px}.robot-emoji{font-size:82px}.gold-art{font-size:70px}.hero-search{height:51px;font-size:12px}.shortcuts{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:24px;padding:0}.shortcut{min-height:67px;border-radius:14px}.shortcut .emoji{font-size:21px}.shortcut strong{font-size:10px}
-.gold-feature-wrap{margin:14px auto 4px;padding:0 11px}
-.gold-feature{min-height:0;padding:17px 14px;border-radius:19px;gap:10px}
-.gold-feature-content{gap:11px}
-.gold-feature-icon{flex-basis:48px;width:48px;height:48px;border-radius:14px;font-size:27px}
-.gold-feature-text strong{font-size:14px}
-.gold-feature-text small{font-size:10px;line-height:1.8}
-.gold-feature-tags{gap:5px;margin-top:8px}
-.gold-feature-tags span{font-size:9px;padding:3px 7px}
-.gold-feature-action{padding:9px 10px;font-size:10px;gap:4px;border-radius:10px}
-.gold-feature-action b{font-size:14px}
-main{display:grid;grid-template-columns:1fr;padding:0 11px;gap:12px;margin-top:14px}.intro{grid-column:1}.card,#gold-live,#gold-tools,#general,#date-tool{grid-column:1;padding:17px;border-radius:20px;margin:0}h2{font-size:17px}h3{font-size:15px;margin-top:20px}.grid{grid-template-columns:1fr;gap:7px}input,select{font-size:16px}.result{font-size:12px}}
-@media(max-width:380px){.gold-feature{align-items:flex-start}.gold-feature-action{align-self:center}.gold-feature-tags span:last-child{display:none}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+footer{
+ margin-top:35px;padding:35px 20px 25px;
+ text-align:center;color:#e9e7ff;
+ background:linear-gradient(120deg,#55518e,#6966a8);
+ border-radius:55px 55px 0 0;
+ font-size:12px;
+}
+footer strong{display:block;font-size:20px;margin-bottom:5px}
+footer p{margin:5px;color:#e0ddf8}
+footer a{color:white}
+.footer-links{display:flex;justify-content:center;gap:20px;flex-wrap:wrap;margin:15px 0}
+.footer-links a{text-decoration:none}
+@media(max-width:900px){
+ .site-top,.hero,.gold-feature-wrap,main{margin-left:15px;margin-right:15px}
+ .top-nav{gap:12px}
+ .top-search{width:130px}
+ .shortcuts{grid-template-columns:repeat(3,1fr)}
+}
+@media(max-width:650px){
+ .site-top{padding:10px 12px;flex-wrap:wrap;border-radius:17px}
+ .brand{font-size:20px}
+ .brand-mark{width:36px;height:36px}
+ .top-nav{order:3;width:100%;justify-content:space-around;gap:5px}
+ .top-nav a{font-size:10px}
+ .top-search{display:none}
+ .top-clock{min-width:105px}
+ .hero{padding:22px 15px 17px;border-radius:22px}
+ .hero-inner{grid-template-columns:1fr;gap:5px}
+ .hero-copy{text-align:center}
+ .hero h1{font-size:43px}
+ .hero-sub{font-size:16px}
+ .hero-note{font-size:11px}
+ .hero-search-wrap{margin:auto}
+ .hero-art{min-height:130px}
+ .hero-art img{max-height:150px;max-width:240px}
+ .shortcuts{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:14px}
+ .shortcut{min-height:69px;border-radius:14px}
+ .shortcut .emoji{font-size:22px}
+ .shortcut strong{font-size:9px}
+ .gold-feature-wrap{margin-top:13px}
+ .gold-feature{padding:14px;border-radius:17px;gap:8px}
+ .gold-feature-content{gap:10px}
+ .gold-feature-icon{width:47px;height:47px;font-size:25px;border-radius:14px}
+ .gold-feature-text strong{font-size:12px}
+ .gold-feature-text small{font-size:9px;line-height:1.8}
+ .gold-feature-tags{gap:4px;margin-top:5px}
+ .gold-feature-tags span{font-size:8px;padding:2px 6px}
+ .gold-feature-action{font-size:9px;padding:8px;border-radius:9px}
+ .gold-feature-action b{font-size:13px}
+ main{grid-template-columns:1fr;margin-top:13px;gap:12px}
+ .intro{grid-column:1}
+ .card,#gold-live,#gold-tools,#general,#date-tool{grid-column:1;padding:16px;border-radius:18px}
+ h2{font-size:16px}
+ h3{font-size:14px}
+ .grid{grid-template-columns:1fr;gap:5px}
+ input,select{font-size:16px}
+ footer{border-radius:30px 30px 0 0}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after{scroll-behavior:auto!important;transition:none!important}
+}
 </style>
 </head>
+
 <body>
+
 <div class="site-top">
-  <a class="brand" href="#"><span class="brand-mark">▦</span><span>حسابچی</span></a>
-  <nav class="top-nav">
-    <a class="active" href="#">⌂ خانه</a><a href="#gold-tools">ابزارها⌄</a><a href="#general">محاسبات</a><a href="#date-tool">تبدیل تاریخ</a>
-  </nav>
-  <div class="top-tools">
-    <input class="top-search" id="topSearch" type="search" placeholder="جستجوی ابزارها...">
-    <div class="top-clock"><strong id="hesabchiClock">--:--:--</strong><span id="hesabchiDate">تاریخ امروز</span></div>
-  </div>
+ <a class="brand" href="/"><span class="brand-mark">▦</span><span>حسابچی</span></a>
+ <nav class="top-nav">
+  <a class="active" href="/">⌂ خانه</a>
+  <a href="#gold-tools">ابزارها</a>
+  <a href="#general">محاسبات</a>
+  <a href="#date-tool">تبدیل تاریخ</a>
+ </nav>
+ <div class="top-tools">
+  <input class="top-search" id="topSearch" type="search" placeholder="جستجوی ابزارها...">
+  <div class="top-clock"><strong id="hesabchiClock">--:--:--</strong><span id="hesabchiDate">تاریخ امروز</span></div>
+ </div>
 </div>
+
 <header class="hero">
-  <div class="chart-glow"></div>
-  <div class="hero-art robot"><span class="robot-emoji">🤖</span></div>
-  <div class="hero-art gold"><span class="gold-art">🪙 🪙<br>🟨 🟨</span></div>
+ <div class="hero-inner">
   <div class="hero-copy">
-    <h1>حسابچی</h1>
-    <div class="hero-sub">ابزارهای <b>هوشمند، دقیق و رایگان</b> آنلاین</div>
-    <p class="hero-note">محاسبات روزمره، مالی و طلا را سریع و ساده انجام بده.</p>
-    <div class="hero-search-wrap"><span class="hero-search-icon">⌕</span><input id="heroSearch" class="hero-search" type="search" placeholder="نام ابزار مورد نظر را جستجو کنید..."></div>
+   <span class="eyebrow">✨ همراه هوشمند محاسبات روزانه</span>
+   <h1>حسابچی</h1>
+   <div class="hero-sub">همه محاسبات، <b>ساده و رایگان</b></div>
+   <p class="hero-note">ابزارهای کاربردی و دقیق فارسی؛ همیشه در دسترس، بدون ثبت‌نام.</p>
+   <div class="hero-search-wrap">
+    <span class="hero-search-icon">⌕</span>
+    <input id="heroSearch" class="hero-search" type="search" placeholder="چه محاسبه‌ای لازم داری؟">
+   </div>
   </div>
-  <div class="shortcuts">
-    <a class="shortcut" href="/gold-calculator.html"><span class="emoji">🪙</span><strong>محاسبه قیمت طلا</strong></a>
-    <a class="shortcut" href="#gold-tools"><span class="emoji">💎</span><strong>ابزار طلا و فلزات</strong></a>
-    <a class="shortcut" href="#general"><span class="emoji">🧮</span><strong>محاسبات عمومی</strong></a>
-    <a class="shortcut" href="#date-tool"><span class="emoji">🗓️</span><strong>تبدیل تاریخ</strong></a>
-    <a class="shortcut" href="#general"><span class="emoji">⭐</span><strong>ابزارهای ویژه</strong></a>
-    <a class="shortcut" href="#general"><span class="emoji">⚡</span><strong>سریع و رایگان</strong></a>
+  <div class="hero-art">
+   <img src="/hesabchi-home.webp" alt="طراحی و ابزارهای حسابچی" onerror="this.style.display='none'">
+   <span class="hero-art-fallback">🧮</span>
   </div>
+ </div>
+
+ <div class="shortcuts">
+  <a class="shortcut" href="/gold-calculator.html"><span class="emoji">🪙</span><strong>محاسبه قیمت طلا</strong></a>
+  <a class="shortcut" href="#gold-tools"><span class="emoji">💎</span><strong>ابزار طلا</strong></a>
+  <a class="shortcut" href="#general"><span class="emoji">🧮</span><strong>محاسبات عمومی</strong></a>
+  <a class="shortcut" href="#date-tool"><span class="emoji">🗓️</span><strong>تبدیل تاریخ</strong></a>
+  <a class="shortcut" href="#general"><span class="emoji">⭐</span><strong>ابزارهای ویژه</strong></a>
+  <a class="shortcut" href="#general"><span class="emoji">⚡</span><strong>سریع و رایگان</strong></a>
+ </div>
 </header>
 
-<!-- کارت بزرگ محاسبه قیمت طلا -->
 <div class="gold-feature-wrap">
-  <a class="gold-feature" href="/gold-calculator.html" aria-label="ورود به محاسبه قیمت نهایی طلا">
-    <span class="gold-feature-content">
-      <span class="gold-feature-icon">🪙</span>
-      <span class="gold-feature-text">
-        <strong>محاسبه قیمت نهایی طلا با اجرت و مالیات</strong>
-        <small>قیمت نهایی خرید طلا را با وزن، اجرت ساخت، سود فروشنده و مالیات محاسبه کن.</small>
-        <span class="gold-feature-tags">
-          <span>محاسبه رایگان</span>
-          <span>بدون ثبت‌نام</span>
-          <span>سریع و آنلاین</span>
-        </span>
-      </span>
+ <a class="gold-feature" href="/gold-calculator.html" aria-label="محاسبه قیمت نهایی طلا">
+  <span class="gold-feature-content">
+   <span class="gold-feature-icon">🪙</span>
+   <span class="gold-feature-text">
+    <strong>محاسبه قیمت نهایی طلا با اجرت و مالیات</strong>
+    <small>قیمت نهایی خرید طلا را با وزن، اجرت ساخت، سود فروشنده و مالیات محاسبه کن.</small>
+    <span class="gold-feature-tags">
+     <span>محاسبه رایگان</span><span>بدون ثبت‌نام</span><span>سریع و آنلاین</span>
     </span>
-    <span class="gold-feature-action">شروع محاسبه <b>←</b></span>
-  </a>
+   </span>
+  </span>
+  <span class="gold-feature-action">شروع محاسبه <b>←</b></span>
+ </a>
 </div>
 
 <main>
-<p class="intro">محاسبات روزمره، مالی و طلا را سریع و ساده انجام بده.</p>
+<p class="intro">ابزارهای رایگان حسابچی برای محاسبات روزمره، مالی و تبدیل واحد</p>
 
 <section class="card" id="gold-live">
 <h2>🟡 قیمت‌های بازار طلا</h2>
-<p class="small">نمایش قیمت‌های بازار با ویجت رسمی طلاسنج؛ داده‌ها به‌صورت خودکار به‌روزرسانی می‌شوند.</p>
+<p class="small">نمایش قیمت‌های بازار با ویجت طلاسنج؛ داده‌ها از منبع بیرونی دریافت می‌شوند.</p>
 <div class="talasanj-widget" data-items="gram18,mazaneh,coin_full,usd" data-theme="light" data-style="box" data-digits="fa">
 <a href="https://talasanj.info">قیمت طلا امروز از طلاسنج</a>
 </div>
 <script src="https://talasanj.info/widget.js" async></script>
-<a class="gold-source" href="https://talasanj.info" target="_blank" rel="noopener">قیمت‌ها از طلاسنج</a>
-<p class="small">قیمت‌ها ممکن است با تأخیر بازار یا منبع داده اختلاف داشته باشند؛ پیش از معامله، نرخ را از مرجع معاملاتی خود بررسی کنید.</p>
+<a class="gold-source" href="https://talasanj.info" target="_blank" rel="noopener">مشاهده منبع قیمت‌ها: طلاسنج</a>
+<p class="small">قیمت‌ها ممکن است با تأخیر بازار یا منبع داده اختلاف داشته باشند؛ پیش از معامله نرخ را از مرجع معاملاتی خود بررسی کنید.</p>
 </section>
 
 <section class="card" id="gold-tools">
 <h2>⚖️ ابزارهای طلا و فلزات گران‌بها</h2>
-
 <a class="gold-calculator-link" href="/gold-calculator.html">
-  <span>
-    <strong>🪙 محاسبه قیمت نهایی طلا با اجرت و مالیات</strong>
-    <small>محاسبه آنلاین قیمت طلا با وزن، اجرت، سود و مالیات</small>
-  </span>
-  <span class="arrow">←</span>
+ <span><strong>🪙 محاسبه قیمت نهایی طلا با اجرت و مالیات</strong><small>محاسبه آنلاین قیمت طلا با وزن، اجرت، سود و مالیات</small></span>
+ <span class="arrow">←</span>
 </a>
 
 <h3>تبدیل واحد وزن</h3>
 <div class="grid">
-<div><label>مقدار</label><input id="goldWeight" class="number" inputmode="decimal" placeholder="مثلاً 2.5"></div>
-<div><label>واحد ورودی</label><select id="weightFrom"><option value="g">گرم</option><option value="mg">میلی‌گرم</option><option value="soot">سوت</option><option value="mithqal">مثقال صیرفی</option><option value="oz">اونس تروا</option><option value="kg">کیلوگرم</option></select></div>
+ <div><label>مقدار</label><input id="goldWeight" class="number" inputmode="decimal" placeholder="مثلاً 2.5"></div>
+ <div><label>واحد ورودی</label><select id="weightFrom"><option value="g">گرم</option><option value="mg">میلی‌گرم</option><option value="soot">سوت</option><option value="mithqal">مثقال صیرفی</option><option value="oz">اونس تروا</option><option value="kg">کیلوگرم</option></select></div>
 </div>
 <label>تبدیل به</label>
 <select id="weightTo"><option value="soot">سوت</option><option value="g">گرم</option><option value="mithqal">مثقال صیرفی</option><option value="oz">اونس تروا</option><option value="mg">میلی‌گرم</option><option value="kg">کیلوگرم</option></select>
@@ -206,26 +434,26 @@ main{display:grid;grid-template-columns:1fr;padding:0 11px;gap:12px;margin-top:1
 
 <h3>تبدیل عیار طلا</h3>
 <div class="grid">
-<div><label>وزن طلا (گرم)</label><input id="karatWeight" class="number" inputmode="decimal" placeholder="مثلاً 10"></div>
-<div><label>عیار فعلی</label><select id="karatFrom"><option value="18">۱۸</option><option value="24">۲۴</option><option value="21">۲۱</option><option value="22">۲۲</option><option value="14">۱۴</option></select></div>
+ <div><label>وزن طلا (گرم)</label><input id="karatWeight" class="number" inputmode="decimal" placeholder="مثلاً 10"></div>
+ <div><label>عیار فعلی</label><select id="karatFrom"><option value="18">۱۸</option><option value="24">۲۴</option><option value="21">۲۱</option><option value="22">۲۲</option><option value="14">۱۴</option></select></div>
 </div>
 <label>عیار مقصد</label>
 <select id="karatTo"><option value="24">۲۴</option><option value="18">۱۸</option><option value="21">۲۱</option><option value="22">۲۲</option><option value="14">۱۴</option></select>
 <button onclick="convertKarat()">محاسبه معادل عیار</button>
 <div id="karatResult" class="result">نتیجه تبدیل عیار اینجا نمایش داده می‌شود.</div>
-<p class="small">این محاسبه بر پایه حفظ مقدار طلای خالص انجام می‌شود؛ وزن نهایی آلیاژ با تغییر عیار تغییر می‌کند.</p>
+<p class="small">این محاسبه بر پایه حفظ مقدار طلای خالص انجام می‌شود.</p>
 
 <h3>محاسبه ارزش طلا با قیمت هر گرم طلای ۱۸ عیار</h3>
 <div class="grid">
-<div><label>وزن (گرم)</label><input id="valueWeight" class="number" inputmode="decimal" placeholder="مثلاً 5"></div>
-<div><label>عیار</label><select id="valueKarat"><option value="18">۱۸ عیار</option><option value="24">۲۴ عیار</option><option value="21">۲۱ عیار</option><option value="22">۲۲ عیار</option><option value="14">۱۴ عیار</option></select></div>
+ <div><label>وزن (گرم)</label><input id="valueWeight" class="number" inputmode="decimal" placeholder="مثلاً 5"></div>
+ <div><label>عیار</label><select id="valueKarat"><option value="18">۱۸ عیار</option><option value="24">۲۴ عیار</option><option value="21">۲۱ عیار</option><option value="22">۲۲ عیار</option><option value="14">۱۴ عیار</option></select></div>
 </div>
 <label>قیمت هر گرم طلای ۱۸ عیار (تومان)</label>
 <input id="gold18Price" class="number" inputmode="decimal" placeholder="قیمت را از نرخ روز وارد کن">
 <button onclick="calculateGoldValue()">محاسبه ارزش تقریبی</button>
 <div id="goldValueResult" class="result">ارزش تقریبی طلا اینجا نمایش داده می‌شود.</div>
 <p class="small">این محاسبه فقط ارزش فلز بر اساس قیمت واردشده است و اجرت، سود فروشنده، مالیات، سنگ و کسری‌های معامله را شامل نمی‌شود.</p>
-<div class="note">قیمت لحظه‌ای ویجت بالا برای مشاهده نرخ بازار است. برای جلوگیری از نمایش قیمت ساختگی، قیمت ورودی محاسبه‌گر باید توسط کاربر از نرخ معتبر روز وارد شود.</div>
+<div class="note">برای جلوگیری از نمایش قیمت ساختگی، قیمت ورودی محاسبه‌گر باید توسط کاربر از نرخ معتبر روز وارد شود.</div>
 </section>
 
 <section class="card" id="general">
@@ -278,93 +506,279 @@ main{display:grid;grid-template-columns:1fr;padding:0 11px;gap:12px;margin-top:1
 
 <section class="card" id="date-tool">
 <h2>📅 تبدیل هوشمند تاریخ</h2>
-<label>۱. نوع تاریخ ورودی</label><select id="sourceCalendar"><option value="jalali">شمسی</option><option value="gregorian">میلادی</option><option value="hijri">قمری</option></select>
-<label>۲. تاریخ را فقط با عدد وارد کن</label><input id="dateInput" type="text" inputmode="numeric" autocomplete="off" maxlength="10" placeholder="مثلاً 1369/08/01">
+<label>۱. نوع تاریخ ورودی</label>
+<select id="sourceCalendar"><option value="jalali">شمسی</option><option value="gregorian">میلادی</option><option value="hijri">قمری</option></select>
+<label>۲. تاریخ را فقط با عدد وارد کن</label>
+<input id="dateInput" type="text" inputmode="numeric" autocomplete="off" maxlength="10" placeholder="مثلاً 1369/08/01">
 <p class="small" id="dateHint">نمونه شمسی: 13690801</p>
-<label>۳. نوع تاریخ مقصد</label><select id="targetCalendar"><option value="hijri" selected>قمری</option><option value="jalali">شمسی</option><option value="gregorian">میلادی</option></select>
-<button id="convertDate">تبدیل تاریخ</button><div id="dateResult" class="result">نتیجه تبدیل تاریخ اینجا نمایش داده می‌شود.</div>
+<label>۳. نوع تاریخ مقصد</label>
+<select id="targetCalendar"><option value="hijri" selected>قمری</option><option value="jalali">شمسی</option><option value="gregorian">میلادی</option></select>
+<button id="convertDate">تبدیل تاریخ</button>
+<div id="dateResult" class="result">نتیجه تبدیل تاریخ اینجا نمایش داده می‌شود.</div>
 <p class="small">تاریخ قمری بر اساس تقویم محاسباتی ام‌القری است و ممکن است با تقویم رسمی محلی یک روز اختلاف داشته باشد.</p>
 </section>
 </main>
-<footer>حسابچی | ابزارهای آنلاین فارسی</footer>
+
+<footer>
+ <strong>حسابچی</strong>
+ <p>همراه همیشگی شما در محاسبات آنلاین</p>
+ <div class="footer-links">
+  <a href="/">خانه</a>
+  <a href="#gold-tools">ابزار طلا</a>
+  <a href="#general">محاسبات عمومی</a>
+  <a href="#date-tool">تبدیل تاریخ</a>
+  <a href="/gold-calculator.html">محاسبه‌گر طلا</a>
+ </div>
+ <p>تمام ابزارهای حسابچی رایگان هستند.</p>
+</footer>
 
 <script>
 "use strict";
-function englishDigits(v){return String(v).replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d)).replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d))}
-function getNumber(id){const v=englishDigits(document.getElementById(id).value).replace(/[,٬\s]/g,"").trim();return v===""?NaN:Number(v)}
-function fmt(n,max=4){return Number(n).toLocaleString("en-US",{maximumFractionDigits:max})}
-function show(id,text,type=""){const e=document.getElementById(id);e.textContent=text;e.className="result"+(type?" "+type:"")}
-function validNonnegative(...v){return v.every(x=>Number.isFinite(x)&&x>=0)}
-function calculatePercent(){const a=getNumber("percentBase"),b=getNumber("percentValue");if(!Number.isFinite(a)||!Number.isFinite(b))return show("percentResult","هر دو عدد را وارد کن.","error");show("percentResult",fmt(a*b/100))}
-function calculateDiscount(){const p=getNumber("discountPrice"),r=getNumber("discountPercent");if(!validNonnegative(p,r)||r>100)return show("discountResult","قیمت و درصد تخفیف را درست وارد کن؛ درصد باید بین صفر و ۱۰۰ باشد.","error");const d=p*r/100;show("discountResult","مبلغ تخفیف: "+fmt(d)+" تومان\nقیمت نهایی: "+fmt(p-d)+" تومان","success")}
-function calculateProfit(){const b=getNumber("buyPrice"),s=getNumber("sellPrice");if(!validNonnegative(b,s))return show("profitResult","قیمت خرید و فروش را درست وارد کن.","error");const p=s-b;show("profitResult",(p>=0?"سود: ":"زیان: ")+fmt(Math.abs(p))+" تومان\nدرصد نسبت به قیمت خرید: "+(b?fmt(p/b*100)+"٪":"قابل محاسبه نیست"),"success")}
-function calculateTax(){const a=getNumber("taxAmount"),r=getNumber("taxPercent");if(!validNonnegative(a,r))return show("taxResult","مبلغ و درصد مالیات را درست وارد کن.","error");const t=a*r/100;show("taxResult","مبلغ مالیات: "+fmt(t)+" تومان\nمبلغ همراه مالیات: "+fmt(a+t)+" تومان","success")}
-function calculateMeter(){const m=getNumber("meterValue");if(!validNonnegative(m))return show("meterResult","مقدار متر را درست وارد کن.","error");show("meterResult",fmt(m*100)+" سانتی‌متر","success")}
-function calculateBMI(){const w=getNumber("weight"),h=getNumber("height");if(!Number.isFinite(w)||!Number.isFinite(h)||w<=0||h<=0)return show("bmiResult","وزن و قد را درست وارد کن.","error");const b=w/((h/100)**2),s=b<18.5?"کمبود وزن":b<25?"محدوده معمول":b<30?"اضافه وزن":"چاقی";show("bmiResult","شاخص BMI: "+fmt(b)+"\nوضعیت تقریبی: "+s,"success")}
+function englishDigits(v){
+ return String(v).replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d))
+ .replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d));
+}
+function getNumber(id){
+ const v=englishDigits(document.getElementById(id).value).replace(/[,٬\s]/g,"").trim();
+ return v===""?NaN:Number(v);
+}
+function fmt(n,max=4){return Number(n).toLocaleString("en-US",{maximumFractionDigits:max});}
+function show(id,text,type=""){
+ const e=document.getElementById(id);
+ e.textContent=text;e.className="result"+(type?" "+type:"");
+}
+function validNonnegative(...v){return v.every(x=>Number.isFinite(x)&&x>=0);}
+
+function calculatePercent(){
+ const a=getNumber("percentBase"),b=getNumber("percentValue");
+ if(!Number.isFinite(a)||!Number.isFinite(b))return show("percentResult","هر دو عدد را وارد کن.","error");
+ show("percentResult",fmt(a*b/100),"success");
+}
+function calculateDiscount(){
+ const p=getNumber("discountPrice"),r=getNumber("discountPercent");
+ if(!validNonnegative(p,r)||r>100)return show("discountResult","قیمت و درصد تخفیف را درست وارد کن؛ درصد باید بین صفر و ۱۰۰ باشد.","error");
+ const d=p*r/100;
+ show("discountResult","مبلغ تخفیف: "+fmt(d)+" تومان\nقیمت نهایی: "+fmt(p-d)+" تومان","success");
+}
+function calculateProfit(){
+ const b=getNumber("buyPrice"),s=getNumber("sellPrice");
+ if(!validNonnegative(b,s))return show("profitResult","قیمت خرید و فروش را درست وارد کن.","error");
+ const p=s-b;
+ show("profitResult",(p>=0?"سود: ":"زیان: ")+fmt(Math.abs(p))+" تومان\nدرصد نسبت به قیمت خرید: "+(b?fmt(p/b*100)+"٪":"قابل محاسبه نیست"),"success");
+}
+function calculateTax(){
+ const a=getNumber("taxAmount"),r=getNumber("taxPercent");
+ if(!validNonnegative(a,r))return show("taxResult","مبلغ و درصد مالیات را درست وارد کن.","error");
+ const t=a*r/100;
+ show("taxResult","مبلغ مالیات: "+fmt(t)+" تومان\nمبلغ همراه مالیات: "+fmt(a+t)+" تومان","success");
+}
+function calculateMeter(){
+ const m=getNumber("meterValue");
+ if(!validNonnegative(m))return show("meterResult","مقدار متر را درست وارد کن.","error");
+ show("meterResult",fmt(m*100)+" سانتی‌متر","success");
+}
+function calculateBMI(){
+ const w=getNumber("weight"),h=getNumber("height");
+ if(!Number.isFinite(w)||!Number.isFinite(h)||w<=0||h<=0)return show("bmiResult","وزن و قد را درست وارد کن.","error");
+ const b=w/((h/100)**2),s=b<18.5?"کمبود وزن":b<25?"محدوده معمول":b<30?"اضافه وزن":"چاقی";
+ show("bmiResult","شاخص BMI: "+fmt(b)+"\nوضعیت تقریبی: "+s,"success");
+}
 
 const weightFactors={g:1,mg:.001,soot:.001,mithqal:4.6083,oz:31.1034768,kg:1000};
 const weightNames={g:"گرم",mg:"میلی‌گرم",soot:"سوت",mithqal:"مثقال صیرفی",oz:"اونس تروا",kg:"کیلوگرم"};
-function convertWeight(){const n=getNumber("goldWeight"),a=document.getElementById("weightFrom").value,b=document.getElementById("weightTo").value;if(!Number.isFinite(n)||n<0)return show("weightResult","مقدار معتبر وارد کن.","error");const grams=n*weightFactors[a],out=grams/weightFactors[b];show("weightResult",fmt(n)+" "+weightNames[a]+" = "+fmt(out,8)+" "+weightNames[b],"success")}
-function convertKarat(){const w=getNumber("karatWeight"),a=Number(document.getElementById("karatFrom").value),b=Number(document.getElementById("karatTo").value);if(!Number.isFinite(w)||w<0)return show("karatResult","وزن معتبر وارد کن.","error");const pure=w*a/24,out=pure/(b/24);show("karatResult","مقدار طلای خالص: "+fmt(pure,6)+" گرم\nوزن معادل در عیار "+b+": "+fmt(out,6)+" گرم","success")}
-function calculateGoldValue(){const w=getNumber("valueWeight"),k=Number(document.getElementById("valueKarat").value),p=getNumber("gold18Price");if(!Number.isFinite(w)||w<0||!Number.isFinite(p)||p<0)return show("goldValueResult","وزن و قیمت معتبر وارد کن.","error");const total=w*p*k/18;show("goldValueResult","ارزش تقریبی فلز: "+fmt(total)+" تومان\nقیمت مبنا: "+fmt(p)+" تومان برای هر گرم طلای ۱۸ عیار","success")}
+function convertWeight(){
+ const n=getNumber("goldWeight"),a=document.getElementById("weightFrom").value,b=document.getElementById("weightTo").value;
+ if(!Number.isFinite(n)||n<0)return show("weightResult","مقدار معتبر وارد کن.","error");
+ const grams=n*weightFactors[a],out=grams/weightFactors[b];
+ show("weightResult",fmt(n)+" "+weightNames[a]+" = "+fmt(out,8)+" "+weightNames[b],"success");
+}
+function convertKarat(){
+ const w=getNumber("karatWeight"),a=Number(document.getElementById("karatFrom").value),b=Number(document.getElementById("karatTo").value);
+ if(!Number.isFinite(w)||w<0)return show("karatResult","وزن معتبر وارد کن.","error");
+ const pure=w*a/24,out=pure/(b/24);
+ show("karatResult","مقدار طلای خالص: "+fmt(pure,6)+" گرم\nوزن معادل در عیار "+b+": "+fmt(out,6)+" گرم","success");
+}
+function calculateGoldValue(){
+ const w=getNumber("valueWeight"),k=Number(document.getElementById("valueKarat").value),p=getNumber("gold18Price");
+ if(!Number.isFinite(w)||w<0||!Number.isFinite(p)||p<0)return show("goldValueResult","وزن و قیمت معتبر وارد کن.","error");
+ const total=w*p*k/18;
+ show("goldValueResult","ارزش تقریبی فلز: "+fmt(total)+" تومان\nقیمت مبنا: "+fmt(p)+" تومان برای هر گرم طلای ۱۸ عیار","success");
+}
 
-function calculateAge(){const raw=document.getElementById("birthDate").value,atRaw=document.getElementById("ageAtDate").value;if(!raw)return show("ageResult","تاریخ تولد را وارد کن.","error");const b=new Date(raw+"T12:00:00"),at=atRaw?new Date(atRaw+"T12:00:00"):new Date();at.setHours(12,0,0,0);if(isNaN(b)||b>at)return show("ageResult","تاریخ تولد معتبر نیست یا در آینده قرار دارد.","error");let y=at.getFullYear()-b.getFullYear(),m=at.getMonth()-b.getMonth(),d=at.getDate()-b.getDate();if(d<0){m--;d+=new Date(at.getFullYear(),at.getMonth(),0).getDate()}if(m<0){y--;m+=12}show("ageResult",y+" سال، "+m+" ماه و "+d+" روز","success")}
-function calculateLoan(){const p=getNumber("loanAmount"),annual=getNumber("loanRate"),n=getNumber("loanMonths");if(!Number.isFinite(p)||p<=0||!Number.isFinite(annual)||annual<0||!Number.isInteger(n)||n<=0)return show("loanResult","مبلغ، نرخ سود و تعداد ماه معتبر وارد کن.","error");const r=annual/1200,pay=r===0?p/n:p*r/(1-Math.pow(1+r,-n)),sum=pay*n;show("loanResult","قسط ماهانه: "+fmt(pay)+" تومان\nکل بازپرداخت: "+fmt(sum)+" تومان\nکل سود: "+fmt(sum-p)+" تومان","success")}
-function calculateCompound(){const p=getNumber("compoundPrincipal"),r=getNumber("compoundRate"),y=getNumber("compoundYears"),n=Number(document.getElementById("compoundTimes").value);if(!validNonnegative(p,r,y)||!Number.isFinite(n))return show("compoundResult","مقادیر معتبر وارد کن.","error");const total=p*Math.pow(1+r/100/n,n*y);show("compoundResult","ارزش نهایی: "+fmt(total)+" تومان\nسود حاصل: "+fmt(total-p)+" تومان","success")}
+function calculateAge(){
+ const raw=document.getElementById("birthDate").value,atRaw=document.getElementById("ageAtDate").value;
+ if(!raw)return show("ageResult","تاریخ تولد را وارد کن.","error");
+ const b=new Date(raw+"T12:00:00"),at=atRaw?new Date(atRaw+"T12:00:00"):new Date();
+ at.setHours(12,0,0,0);
+ if(isNaN(b)||b>at)return show("ageResult","تاریخ تولد معتبر نیست یا در آینده قرار دارد.","error");
+ let y=at.getFullYear()-b.getFullYear(),m=at.getMonth()-b.getMonth(),d=at.getDate()-b.getDate();
+ if(d<0){m--;d+=new Date(at.getFullYear(),at.getMonth(),0).getDate();}
+ if(m<0){y--;m+=12;}
+ show("ageResult",y+" سال، "+m+" ماه و "+d+" روز","success");
+}
+function calculateLoan(){
+ const p=getNumber("loanAmount"),annual=getNumber("loanRate"),n=getNumber("loanMonths");
+ if(!Number.isFinite(p)||p<=0||!Number.isFinite(annual)||annual<0||!Number.isInteger(n)||n<=0)return show("loanResult","مبلغ، نرخ سود و تعداد ماه معتبر وارد کن.","error");
+ const r=annual/1200,pay=r===0?p/n:p*r/(1-Math.pow(1+r,-n)),sum=pay*n;
+ show("loanResult","قسط ماهانه: "+fmt(pay)+" تومان\nکل بازپرداخت: "+fmt(sum)+" تومان\nکل سود: "+fmt(sum-p)+" تومان","success");
+}
+function calculateCompound(){
+ const p=getNumber("compoundPrincipal"),r=getNumber("compoundRate"),y=getNumber("compoundYears"),n=Number(document.getElementById("compoundTimes").value);
+ if(!validNonnegative(p,r,y)||!Number.isFinite(n))return show("compoundResult","مقادیر معتبر وارد کن.","error");
+ const total=p*Math.pow(1+r/100/n,n*y);
+ show("compoundResult","ارزش نهایی: "+fmt(total)+" تومان\nسود حاصل: "+fmt(total-p)+" تومان","success");
+}
 
 const unitSets={
-length:{m:1,km:1000,cm:.01,mm:.001,inch:.0254,ft:.3048,mile:1609.344},
-mass:{kg:1,g:.001,mg:.000001,lb:.45359237,ton:1000},
-volume:{l:1,ml:.001,m3:1000,gal:3.785411784},
-speed:{kmh:1,ms:3.6,mph:1.609344},
-temperature:{C:"C",F:"F",K:"K"}
+ length:{m:1,km:1000,cm:.01,mm:.001,inch:.0254,ft:.3048,mile:1609.344},
+ mass:{kg:1,g:.001,mg:.000001,lb:.45359237,ton:1000},
+ volume:{l:1,ml:.001,m3:1000,gal:3.785411784},
+ speed:{kmh:1,ms:3.6,mph:1.609344},
+ temperature:{C:"C",F:"F",K:"K"}
 };
-const unitLabels={m:"متر",km:"کیلومتر",cm:"سانتی‌متر",mm:"میلی‌متر",inch:"اینچ",ft:"فوت",mile:"مایل",kg:"کیلوگرم",g:"گرم",mg:"میلی‌گرم",lb:"پوند",ton:"تن",l:"لیتر",ml:"میلی‌لیتر",m3:"متر مکعب",gal:"گالن آمریکایی",kmh:"کیلومتر بر ساعت",ms:"متر بر ثانیه",mph:"مایل بر ساعت",C:"سلسیوس",F:"فارنهایت",K:"کلوین"};
-function updateUnitOptions(){const group=document.getElementById("unitGroup").value,keys=Object.keys(unitSets[group]),a=document.getElementById("unitFrom"),b=document.getElementById("unitTo");a.innerHTML="";b.innerHTML="";keys.forEach((k,i)=>{a.add(new Option(unitLabels[k],k));b.add(new Option(unitLabels[k],k))});if(keys.length>1)b.selectedIndex=1}
-function convertUnit(){const v=getNumber("unitValue"),g=document.getElementById("unitGroup").value,a=document.getElementById("unitFrom").value,b=document.getElementById("unitTo").value;if(!Number.isFinite(v))return show("unitResult","مقدار معتبر وارد کن.","error");let out;if(g==="temperature"){let c=a==="C"?v:a==="F"?(v-32)*5/9:v-273.15;out=b==="C"?c:b==="F"?c*9/5+32:c+273.15}else out=v*unitSets[g][a]/unitSets[g][b];show("unitResult",fmt(v)+" "+unitLabels[a]+" = "+fmt(out,6)+" "+unitLabels[b],"success")}
+const unitLabels={
+ m:"متر",km:"کیلومتر",cm:"سانتی‌متر",mm:"میلی‌متر",inch:"اینچ",ft:"فوت",mile:"مایل",
+ kg:"کیلوگرم",g:"گرم",mg:"میلی‌گرم",lb:"پوند",ton:"تن",
+ l:"لیتر",ml:"میلی‌لیتر",m3:"متر مکعب",gal:"گالن آمریکایی",
+ kmh:"کیلومتر بر ساعت",ms:"متر بر ثانیه",mph:"مایل بر ساعت",
+ C:"سلسیوس",F:"فارنهایت",K:"کلوین"
+};
+function updateUnitOptions(){
+ const group=document.getElementById("unitGroup").value,keys=Object.keys(unitSets[group]),a=document.getElementById("unitFrom"),b=document.getElementById("unitTo");
+ a.innerHTML="";b.innerHTML="";
+ keys.forEach((k,i)=>{a.add(new Option(unitLabels[k],k));b.add(new Option(unitLabels[k],k));});
+ if(keys.length>1)b.selectedIndex=1;
+}
+function convertUnit(){
+ const v=getNumber("unitValue"),g=document.getElementById("unitGroup").value,a=document.getElementById("unitFrom").value,b=document.getElementById("unitTo").value;
+ if(!Number.isFinite(v))return show("unitResult","مقدار معتبر وارد کن.","error");
+ let out;
+ if(g==="temperature"){
+  let c=a==="C"?v:a==="F"?(v-32)*5/9:v-273.15;
+  out=b==="C"?c:b==="F"?c*9/5+32:c+273.15;
+ }else out=v*unitSets[g][a]/unitSets[g][b];
+ show("unitResult",fmt(v)+" "+unitLabels[a]+" = "+fmt(out,6)+" "+unitLabels[b],"success");
+}
 
 const calendarNames={jalali:"شمسی",gregorian:"میلادی",hijri:"قمری"};
-function createCalendarFormatter(calendar){return new Intl.DateTimeFormat("en-US-u-ca-"+calendar+"-nu-latn",{year:"numeric",month:"numeric",day:"numeric",timeZone:"UTC"})}
+function createCalendarFormatter(calendar){
+ return new Intl.DateTimeFormat("en-US-u-ca-"+calendar+"-nu-latn",{year:"numeric",month:"numeric",day:"numeric",timeZone:"UTC"});
+}
 let calendarFormatters={};
-try{calendarFormatters={jalali:createCalendarFormatter("persian"),gregorian:createCalendarFormatter("gregory"),hijri:createCalendarFormatter("islamic-umalqura")}}catch(e){console.error(e)}
-function getCalendarParts(date,type){const f=calendarFormatters[type];if(!f)throw new Error("مرورگر از این تقویم پشتیبانی نمی‌کند.");const p=f.formatToParts(date),o={};for(const x of p)if(["year","month","day"].includes(x.type))o[x.type]=Number(x.value);return o}
-function makeUTCDate(y,m,d){const x=new Date(0);x.setUTCHours(12,0,0,0);x.setUTCFullYear(y,m-1,d);return x}
-function pad(n){return String(n).padStart(2,"0")}
-function findGregorianDate(y,m,d,type){if(![y,m,d].every(Number.isInteger)||y<1||y>3000||m<1||m>12||d<1||d>31)return null;if(type==="gregorian"){const x=makeUTCDate(y,m,d);return x.getUTCFullYear()===y&&x.getUTCMonth()+1===m&&x.getUTCDate()===d?x:null}const approx=type==="jalali"?y+621:y+579,start=makeUTCDate(approx-1,1,1),end=makeUTCDate(approx+2,1,1);for(let t=start.getTime();t<end.getTime();t+=86400000){const x=new Date(t),p=getCalendarParts(x,type);if(p.year===y&&p.month===m&&p.day===d)return x}return null}
-function formatCalendarDate(date,type){const p=getCalendarParts(date,type);return p.year+"/"+pad(p.month)+"/"+pad(p.day)}
+try{
+ calendarFormatters={
+  jalali:createCalendarFormatter("persian"),
+  gregorian:createCalendarFormatter("gregory"),
+  hijri:createCalendarFormatter("islamic-umalqura")
+ };
+}catch(e){console.error(e);}
+function getCalendarParts(date,type){
+ const f=calendarFormatters[type];
+ if(!f)throw new Error("مرورگر از این تقویم پشتیبانی نمی‌کند.");
+ const p=f.formatToParts(date),o={};
+ for(const x of p)if(["year","month","day"].includes(x.type))o[x.type]=Number(x.value);
+ return o;
+}
+function makeUTCDate(y,m,d){
+ const x=new Date(0);x.setUTCHours(12,0,0,0);x.setUTCFullYear(y,m-1,d);return x;
+}
+function pad(n){return String(n).padStart(2,"0");}
+function findGregorianDate(y,m,d,type){
+ if(![y,m,d].every(Number.isInteger)||y<1||y>3000||m<1||m>12||d<1||d>31)return null;
+ if(type==="gregorian"){
+  const x=makeUTCDate(y,m,d);
+  return x.getUTCFullYear()===y&&x.getUTCMonth()+1===m&&x.getUTCDate()===d?x:null;
+ }
+ const approx=type==="jalali"?y+621:y+579;
+ const start=makeUTCDate(approx-1,1,1),end=makeUTCDate(approx+2,1,1);
+ for(let t=start.getTime();t<end.getTime();t+=86400000){
+  const x=new Date(t),p=getCalendarParts(x,type);
+  if(p.year===y&&p.month===m&&p.day===d)return x;
+ }
+ return null;
+}
+function formatCalendarDate(date,type){
+ const p=getCalendarParts(date,type);
+ return p.year+"/"+pad(p.month)+"/"+pad(p.day);
+}
 const source=document.getElementById("sourceCalendar"),dateInput=document.getElementById("dateInput"),hint=document.getElementById("dateHint");
-function formatDateInput(){const d=englishDigits(dateInput.value).replace(/\D/g,"").slice(0,8);dateInput.value=d.length>6?d.slice(0,4)+"/"+d.slice(4,6)+"/"+d.slice(6):d.length>4?d.slice(0,4)+"/"+d.slice(4):d}
-function updateDateInput(){dateInput.value="";const data={jalali:["1369/08/01","نمونه شمسی: 13690801"],gregorian:["1990/10/23","نمونه میلادی: 19901023"],hijri:["1411/03/12","نمونه قمری: 14110312"]}[source.value];dateInput.placeholder="مثلاً "+data[0];hint.textContent=data[1];show("dateResult","نتیجه تبدیل تاریخ اینجا نمایش داده می‌شود.")}
-source.addEventListener("change",updateDateInput);dateInput.addEventListener("input",formatDateInput);
-function getOccasion(g){const d=g.slice(5);return {"01-01":"آغاز سال نو میلادی","03-21":"نوروز","03-22":"نوروز","03-23":"نوروز","04-01":"روز جمهوری اسلامی ایران","04-02":"روز طبیعت","05-01":"روز جهانی کارگر","12-25":"میلاد حضرت عیسی مسیح (ع)"}[d]||""}
-function convertDate(){const v=dateInput.value.trim(),from=source.value,to=document.getElementById("targetCalendar").value;if(!/^\d{4}\/\d{2}\/\d{2}$/.test(v))return show("dateResult","تاریخ را کامل وارد کن. مثال: 1369/08/01","error");try{const a=v.split("/").map(Number),date=findGregorianDate(a[0],a[1],a[2],from);if(!date)return show("dateResult","این تاریخ معتبر نیست یا تقویم آن در مرورگر پشتیبانی نمی‌شود.","error");const out=formatCalendarDate(date,to),greg=date.getUTCFullYear()+"-"+pad(date.getUTCMonth()+1)+"-"+pad(date.getUTCDate()),weekday=new Intl.DateTimeFormat("fa-IR",{weekday:"long",timeZone:"UTC"}).format(date),occasion=getOccasion(greg);show("dateResult","تاریخ ورودی: "+v+" ("+calendarNames[from]+")\nتاریخ تبدیل‌شده: "+out+" ("+calendarNames[to]+")\nتاریخ میلادی: "+greg+"\nروز هفته: "+weekday+(occasion?"\nمناسبت: "+occasion:""),"success")}catch(e){show("dateResult","خطا در تبدیل تاریخ: "+e.message,"error")}}
+function formatDateInput(){
+ const d=englishDigits(dateInput.value).replace(/\D/g,"").slice(0,8);
+ dateInput.value=d.length>6?d.slice(0,4)+"/"+d.slice(4,6)+"/"+d.slice(6):d.length>4?d.slice(0,4)+"/"+d.slice(4):d;
+}
+function updateDateInput(){
+ dateInput.value="";
+ const data={
+  jalali:["1369/08/01","نمونه شمسی: 13690801"],
+  gregorian:["1990/10/23","نمونه میلادی: 19901023"],
+  hijri:["1411/03/12","نمونه قمری: 14110312"]
+ }[source.value];
+ dateInput.placeholder="مثلاً "+data[0];
+ hint.textContent=data[1];
+ show("dateResult","نتیجه تبدیل تاریخ اینجا نمایش داده می‌شود.");
+}
+source.addEventListener("change",updateDateInput);
+dateInput.addEventListener("input",formatDateInput);
+function getOccasion(g){
+ const d=g.slice(5);
+ return {
+  "01-01":"آغاز سال نو میلادی",
+  "03-21":"نوروز",
+  "03-22":"نوروز",
+  "03-23":"نوروز",
+  "04-01":"روز جمهوری اسلامی ایران",
+  "04-02":"روز طبیعت",
+  "05-01":"روز جهانی کارگر",
+  "12-25":"میلاد حضرت عیسی مسیح (ع)"
+ }[d]||"";
+}
+function convertDate(){
+ const v=dateInput.value.trim(),from=source.value,to=document.getElementById("targetCalendar").value;
+ if(!/^\d{4}\/\d{2}\/\d{2}$/.test(v))return show("dateResult","تاریخ را کامل وارد کن. مثال: 1369/08/01","error");
+ try{
+  const a=v.split("/").map(Number),date=findGregorianDate(a[0],a[1],a[2],from);
+  if(!date)return show("dateResult","این تاریخ معتبر نیست یا تقویم آن در مرورگر پشتیبانی نمی‌شود.","error");
+  const out=formatCalendarDate(date,to);
+  const greg=date.getUTCFullYear()+"-"+pad(date.getUTCMonth()+1)+"-"+pad(date.getUTCDate());
+  const weekday=new Intl.DateTimeFormat("fa-IR",{weekday:"long",timeZone:"UTC"}).format(date);
+  const occasion=getOccasion(greg);
+  show("dateResult","تاریخ ورودی: "+v+" ("+calendarNames[from]+")\nتاریخ تبدیل‌شده: "+out+" ("+calendarNames[to]+")\nتاریخ میلادی: "+greg+"\nروز هفته: "+weekday+(occasion?"\nمناسبت: "+occasion:""),"success");
+ }catch(e){show("dateResult","خطا در تبدیل تاریخ: "+e.message,"error");}
+}
 document.getElementById("convertDate").addEventListener("click",convertDate);
 
-document.querySelectorAll(".number").forEach(el=>el.addEventListener("input",()=>{let v=englishDigits(el.value).replace(/,/g,"").replace(/٬/g,"");if(v===""||v==="-"||v===".")return;const p=v.split(".");p[0]=p[0].replace(/\B(?=(\d{3})+(?!\d))/g,",");el.value=p.join(".")}));
+document.querySelectorAll(".number").forEach(el=>el.addEventListener("input",()=>{
+ let v=englishDigits(el.value).replace(/,/g,"").replace(/٬/g,"");
+ if(v===""||v==="-"||v===".")return;
+ const p=v.split(".");
+ p[0]=p[0].replace(/\B(?=(\d{3})+(?!\d))/g,",");
+ el.value=p.join(".");
+}));
 updateUnitOptions();
-</script>
 
-<script>
 (function(){
  const t=document.getElementById('hesabchiClock'),d=document.getElementById('hesabchiDate');
  if(!t||!d)return;
  const tf=new Intl.DateTimeFormat('fa-IR',{hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23',timeZone:'Asia/Tehran'});
  const df=new Intl.DateTimeFormat('fa-IR-u-ca-persian',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'Asia/Tehran'});
- function tick(){const n=new Date();t.textContent=tf.format(n);d.textContent=df.format(n)}
+ function tick(){const n=new Date();t.textContent=tf.format(n);d.textContent=df.format(n);}
  tick();setInterval(tick,1000);
 })();
+
 (function(){
  const boxes=[document.getElementById('heroSearch'),document.getElementById('topSearch')].filter(Boolean);
  function search(q){
   q=q.trim().toLocaleLowerCase('fa');
   document.querySelectorAll('main .card').forEach(card=>{
-   if(!q){card.style.display='';return}
+   if(!q){card.style.display='';return;}
    card.style.display=card.innerText.toLocaleLowerCase('fa').includes(q)?'':'none';
   });
  }
- boxes.forEach(el=>el.addEventListener('input',()=>{boxes.forEach(other=>{if(other!==el)other.value=el.value});search(el.value)}));
+ boxes.forEach(el=>el.addEventListener('input',()=>{
+  boxes.forEach(other=>{if(other!==el)other.value=el.value;});
+  search(el.value);
+ }));
 })();
 </script>
-
 </body>
 </html>
