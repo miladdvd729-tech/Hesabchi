@@ -56,6 +56,21 @@ body{margin:0;background:linear-gradient(180deg,#e9f1ff 0,#f6f8ff 55%,#e9f0ff 10
 .shortcut{min-height:78px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:#fff;text-decoration:none;border:1px solid #93c5ff88;border-radius:20px;background:linear-gradient(145deg,#ffffff20,#071d5a99);box-shadow:inset 0 1px #ffffff38,0 7px 18px #00143d55;transition:.2s}
 .shortcut:hover{transform:translateY(-4px);background:linear-gradient(145deg,#ffffff38,#124aa0)}
 .shortcut .emoji{font-size:25px;line-height:1.25}.shortcut strong{font-size:12px}
+
+/* کارت ویژه محاسبه قیمت طلا */
+.gold-feature-wrap{max-width:1364px;margin:24px auto 8px;padding:0 18px}
+.gold-feature{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:150px;padding:25px 32px;border:1px solid #e6bd55;border-radius:25px;background:linear-gradient(110deg,#061943 0%,#103d82 57%,#785015 100%);box-shadow:0 14px 35px #0b28652b;color:white;text-decoration:none;transition:transform .25s,box-shadow .25s}
+.gold-feature:before{content:"";position:absolute;z-index:-1;width:300px;height:300px;border:1px solid #ffe49a30;border-radius:50%;right:25%;top:-190px;box-shadow:0 0 0 25px #ffe49a0b,0 0 0 55px #ffe49a08}
+.gold-feature:after{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(100deg,transparent 30%,#ffffff09 55%,transparent 80%);pointer-events:none}
+.gold-feature:hover{transform:translateY(-4px);box-shadow:0 19px 42px #0b286544}
+.gold-feature-content{display:flex;align-items:center;gap:20px;min-width:0}
+.gold-feature-icon{display:grid;place-items:center;flex:0 0 78px;width:78px;height:78px;border:1px solid #ffdf8a99;border-radius:22px;background:linear-gradient(145deg,#ffdf8a30,#ffb72b12);font-size:43px;box-shadow:inset 0 1px #ffffff40,0 7px 20px #0002}
+.gold-feature-text strong{display:block;color:#ffdc83;font-size:clamp(17px,2vw,23px);font-weight:900;line-height:1.6}
+.gold-feature-text small{display:block;color:#e3edff;font-size:13px;margin-top:5px}
+.gold-feature-tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+.gold-feature-tags span{padding:4px 10px;border:1px solid #ffffff30;border-radius:20px;background:#ffffff12;color:#fff2cf;font-size:10px}
+.gold-feature-action{display:flex;align-items:center;gap:10px;flex-shrink:0;padding:13px 19px;border-radius:14px;background:linear-gradient(110deg,#ffe7a4,#eeb83e);color:#422d06;font-size:13px;font-weight:900;box-shadow:0 6px 18px #0003}
+.gold-feature-action b{font-size:19px}
 main{max-width:1400px;margin:20px auto 0;padding:0 18px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}
 .intro{grid-column:1/-1;text-align:center;color:#536991;font-size:13px;margin:0 0 0}
 .card{position:relative;background:linear-gradient(145deg,#fff,#f2f6ff);border:1px solid #cfddfb;border-radius:27px;padding:23px;box-shadow:var(--shadow),inset 0 1px #fff;overflow:hidden}
@@ -86,8 +101,20 @@ button.secondary{background:#e8f0ff;color:#174ca8;box-shadow:none}
 .talasanj-widget{margin-top:10px;min-height:70px}
 footer{margin-top:22px;text-align:center;color:#e0eaff;padding:25px 15px 32px;font-size:12px;background:linear-gradient(110deg,#03133e,#0a347e,#061a4b)}
 footer a{color:#fff}
-@media(max-width:900px){.top-nav{gap:13px}.top-search{width:170px}.hero-art{opacity:.55}.shortcuts{grid-template-columns:repeat(3,1fr);padding:0 14px}.hero{min-height:430px}}
-@media(max-width:650px){.site-top{padding:9px 12px;flex-wrap:wrap;gap:8px}.brand{font-size:21px}.brand-mark{width:36px;height:36px;font-size:20px}.top-nav{order:3;width:100%;justify-content:space-around;gap:6px}.top-nav a{font-size:11px}.top-tools{margin-right:auto}.top-search{display:none}.top-clock{min-width:112px}.hero{padding:29px 13px 17px;min-height:435px}.hero h1{font-size:47px}.hero-sub{font-size:16px}.hero-note{font-size:11px}.hero-art{bottom:98px;width:100px;height:110px;opacity:.45}.hero-art.robot{left:-8px}.hero-art.gold{right:-8px}.robot-emoji{font-size:82px}.gold-art{font-size:70px}.hero-search{height:51px;font-size:12px}.shortcuts{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:24px;padding:0}.shortcut{min-height:67px;border-radius:14px}.shortcut .emoji{font-size:21px}.shortcut strong{font-size:10px}main{display:grid;grid-template-columns:1fr;padding:0 11px;gap:12px;margin-top:14px}.intro{grid-column:1}.card,#gold-live,#gold-tools,#general,#date-tool{grid-column:1;padding:17px;border-radius:20px;margin:0}h2{font-size:17px}h3{font-size:15px;margin-top:20px}.grid{grid-template-columns:1fr;gap:7px}input,select{font-size:16px}.result{font-size:12px}}
+@media(max-width:900px){.top-nav{gap:13px}.top-search{width:170px}.hero-art{opacity:.55}.shortcuts{grid-template-columns:repeat(3,1fr);padding:0 14px}.hero{min-height:430px}.gold-feature{padding:22px}.gold-feature-icon{flex-basis:65px;width:65px;height:65px;font-size:36px}}
+@media(max-width:650px){.site-top{padding:9px 12px;flex-wrap:wrap;gap:8px}.brand{font-size:21px}.brand-mark{width:36px;height:36px;font-size:20px}.top-nav{order:3;width:100%;justify-content:space-around;gap:6px}.top-nav a{font-size:11px}.top-tools{margin-right:auto}.top-search{display:none}.top-clock{min-width:112px}.hero{padding:29px 13px 17px;min-height:435px}.hero h1{font-size:47px}.hero-sub{font-size:16px}.hero-note{font-size:11px}.hero-art{bottom:98px;width:100px;height:110px;opacity:.45}.hero-art.robot{left:-8px}.hero-art.gold{right:-8px}.robot-emoji{font-size:82px}.gold-art{font-size:70px}.hero-search{height:51px;font-size:12px}.shortcuts{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:24px;padding:0}.shortcut{min-height:67px;border-radius:14px}.shortcut .emoji{font-size:21px}.shortcut strong{font-size:10px}
+.gold-feature-wrap{margin:14px auto 4px;padding:0 11px}
+.gold-feature{min-height:0;padding:17px 14px;border-radius:19px;gap:10px}
+.gold-feature-content{gap:11px}
+.gold-feature-icon{flex-basis:48px;width:48px;height:48px;border-radius:14px;font-size:27px}
+.gold-feature-text strong{font-size:14px}
+.gold-feature-text small{font-size:10px;line-height:1.8}
+.gold-feature-tags{gap:5px;margin-top:8px}
+.gold-feature-tags span{font-size:9px;padding:3px 7px}
+.gold-feature-action{padding:9px 10px;font-size:10px;gap:4px;border-radius:10px}
+.gold-feature-action b{font-size:14px}
+main{display:grid;grid-template-columns:1fr;padding:0 11px;gap:12px;margin-top:14px}.intro{grid-column:1}.card,#gold-live,#gold-tools,#general,#date-tool{grid-column:1;padding:17px;border-radius:20px;margin:0}h2{font-size:17px}h3{font-size:15px;margin-top:20px}.grid{grid-template-columns:1fr;gap:7px}input,select{font-size:16px}.result{font-size:12px}}
+@media(max-width:380px){.gold-feature{align-items:flex-start}.gold-feature-action{align-self:center}.gold-feature-tags span:last-child{display:none}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
 </style>
 </head>
@@ -121,6 +148,26 @@ footer a{color:#fff}
     <a class="shortcut" href="#general"><span class="emoji">⚡</span><strong>سریع و رایگان</strong></a>
   </div>
 </header>
+
+<!-- کارت بزرگ محاسبه قیمت طلا -->
+<div class="gold-feature-wrap">
+  <a class="gold-feature" href="/gold-calculator.html" aria-label="ورود به محاسبه قیمت نهایی طلا">
+    <span class="gold-feature-content">
+      <span class="gold-feature-icon">🪙</span>
+      <span class="gold-feature-text">
+        <strong>محاسبه قیمت نهایی طلا با اجرت و مالیات</strong>
+        <small>قیمت نهایی خرید طلا را با وزن، اجرت ساخت، سود فروشنده و مالیات محاسبه کن.</small>
+        <span class="gold-feature-tags">
+          <span>محاسبه رایگان</span>
+          <span>بدون ثبت‌نام</span>
+          <span>سریع و آنلاین</span>
+        </span>
+      </span>
+    </span>
+    <span class="gold-feature-action">شروع محاسبه <b>←</b></span>
+  </a>
+</div>
+
 <main>
 <p class="intro">محاسبات روزمره، مالی و طلا را سریع و ساده انجام بده.</p>
 
