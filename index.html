@@ -169,6 +169,25 @@ footer p{margin:5px;color:#e0ddf8}footer a{color:white}
 }
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 </style>
+<style>
+.new-head{display:flex;justify-content:center;align-items:center;gap:14px;margin:20px 12px 0}
+.new-head h1{margin:0;font-size:clamp(48px,10vw,72px);font-weight:900;color:#14205a}
+.new-head img{width:clamp(64px,14vw,100px);border-radius:24px}
+.new-sub{text-align:center;margin:0 12px;font-weight:700;color:#14205a}
+.new-hero,.tools{max-width:900px;width:calc(100% - 24px);margin:18px auto}
+.new-hero{display:flex;flex-wrap:wrap;gap:20px;align-items:center;padding:24px;border-radius:32px;color:#fff;background:linear-gradient(120deg,#1746d8,#0b1f7a 60%,#5b21b6);box-shadow:0 24px 48px #1e2da055}
+.new-hero>div{flex:1 1 260px}.new-hero>img{flex:1 1 240px;min-width:0;max-width:100%;border-radius:24px}
+.new-hero h2{display:block;margin:0;padding:0;border:0;color:#fff;font-size:clamp(24px,5vw,34px);line-height:1.7}.new-hero b{color:#ffd23f}
+.new-hero a{display:inline-block;background:#fff;color:#14205a;border-radius:99px;padding:8px 24px;font-weight:800;text-decoration:none}
+.new-hero input{display:block;width:100%;margin-top:14px;padding:12px 18px;border:0;border-radius:99px;font:inherit}
+.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.tool{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:18px;border-radius:28px;text-decoration:none;color:#14205a;box-shadow:0 14px 30px #1e286e24}
+.tool span{display:flex;flex-direction:column;align-items:flex-start;gap:6px}.tool strong{font-size:19px}
+.tool em{font-style:normal;font-weight:800;background:#fff;border-radius:99px;padding:6px 16px}
+.tool img{width:110px;border-radius:22px}
+.c1{background:#e2eeff}.c2{background:#fff0cc}.c3{background:#eee4ff}.c4{background:#dcf7e6}
+.gold-feature-wrap{display:none}
+</style>
 </head>
 <body>
 <div class="site-top">
@@ -178,24 +197,9 @@ footer p{margin:5px;color:#e0ddf8}footer a{color:white}
  </nav>
  <div class="top-tools"><input class="top-search" id="topSearch" type="search" placeholder="جستجوی ابزارها..."><div class="top-clock"><strong id="hesabchiClock">--:--:--</strong><span id="hesabchiDate">تاریخ امروز</span></div></div>
 </div>
-<header class="hero">
- <div class="hero-inner">
-  <div class="hero-copy"><span class="eyebrow">✨ همراه هوشمند محاسبات روزانه</span><h1>حسابچی</h1><div class="hero-sub">همه محاسبات، <b>ساده و رایگان</b></div><p class="hero-note">ابزارهای کاربردی و دقیق فارسی؛ همیشه در دسترس، بدون ثبت‌نام.</p><div class="hero-search-wrap"><span class="hero-search-icon">⌕</span><input id="heroSearch" class="hero-search" type="search" placeholder="چه محاسبه‌ای لازم داری؟"></div></div>
-  <div class="hero-art"><img src="/hesabchi-home.webp" alt="طراحی و ابزارهای حسابچی" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><span class="hero-art-fallback">🧮</span></div>
- </div>
- <div class="shortcuts">
-  <a class="shortcut" href="/gold-calculator.html"><span class="emoji">🪙</span><strong>محاسبه قیمت طلا</strong></a>
-  <a class="shortcut" href="#gold-tools"><span class="emoji">💎</span><strong>ابزار طلا</strong></a>
-  <a class="shortcut" href="#general"><span class="emoji">🧮</span><strong>محاسبات عمومی</strong></a>
-  <a class="shortcut" href="#date-tool"><span class="emoji">🗓️</span><strong>تبدیل تاریخ</strong></a>
-  <a class="shortcut" href="#general"><span class="emoji">⭐</span><strong>ابزارهای ویژه</strong></a>
-  <a class="shortcut" href="#general"><span class="emoji">⚡</span><strong>سریع و رایگان</strong></a>
- </div>
-</header>
-<div class="gold-feature-wrap"><a class="gold-feature" href="/gold-calculator.html" aria-label="محاسبه قیمت نهایی طلا">
- <span class="gold-feature-content"><span class="gold-feature-icon">🪙</span><span class="gold-feature-text"><strong>محاسبه قیمت نهایی طلا با اجرت و مالیات</strong><small>قیمت نهایی خرید طلا را با وزن، اجرت ساخت، سود فروشنده و مالیات محاسبه کن.</small><span class="gold-feature-tags"><span>محاسبه رایگان</span><span>بدون ثبت‌نام</span><span>سریع و آنلاین</span></span></span></span>
- <span class="gold-feature-action">شروع محاسبه <b>←</b></span>
-</a></div>
+<div class="new-head"><h1>حسابچی</h1><img src="/assets/logo.webp" alt=""></div><p class="new-sub">ابزارهای آنلاین فارسی برای زندگی آسان‌تر</p>
+<header class="new-hero"><div><h2>محاسبات را هوشمندانه<br>و <b>سریع</b> انجام دهید!</h2><p>رایگان و بدون ثبت‌نام</p><a href="#general">همه ابزارها را ببینید ‹</a><input id="heroSearch" type="search" placeholder="چه محاسبه‌ای لازم داری؟" aria-label="جستجوی ابزارها"></div><img src="/assets/hero.webp" alt="ماشین‌حساب و سکه‌های طلا"></header>
+<div class="tools"><a class="tool c1" href="#age-tool"><span><strong>محاسبه سن دقیق</strong><small>تولد تا امروز</small><em>محاسبه کن ‹</em></span><img src="/assets/age.webp" alt=""></a><a class="tool c2" href="/gold-calculator.html"><span><strong>محاسبه قیمت طلا</strong><small>با اجرت و مالیات</small><em>محاسبه کن ‹</em></span><img src="/assets/gold.webp" alt=""></a><a class="tool c3" href="#date-tool"><span><strong>تبدیل تاریخ</strong><small>شمسی، میلادی و قمری</small><em>محاسبه کن ‹</em></span><img src="/assets/date.webp" alt=""></a><a class="tool c4" href="#percent-tool"><span><strong>محاسبه درصد و سود</strong><small>سریع و دقیق</small><em>محاسبه کن ‹</em></span><img src="/assets/chart.webp" alt=""></a></div>
 <main>
 <p class="intro">ابزارهای رایگان حسابچی برای محاسبات روزمره، مالی و تبدیل واحد</p>
 <section class="card" id="gold-live">
@@ -221,11 +225,11 @@ footer p{margin:5px;color:#e0ddf8}footer a{color:white}
 </section>
 <section class="card" id="general">
 <h2>🧮 محاسبات عمومی</h2>
-<h3>محاسبه درصد</h3><div class="grid"><div><label>عدد اصلی</label><input id="percentBase" class="number" inputmode="decimal" placeholder="مثلاً 100000"></div><div><label>درصد</label><input id="percentValue" class="number" inputmode="decimal" placeholder="مثلاً 15"></div></div><button onclick="calculatePercent()">محاسبه درصد</button><div id="percentResult" class="result">نتیجه نمایش داده می‌شود.</div>
+<h3 id="percent-tool">محاسبه درصد</h3><div class="grid"><div><label>عدد اصلی</label><input id="percentBase" class="number" inputmode="decimal" placeholder="مثلاً 100000"></div><div><label>درصد</label><input id="percentValue" class="number" inputmode="decimal" placeholder="مثلاً 15"></div></div><button onclick="calculatePercent()">محاسبه درصد</button><div id="percentResult" class="result">نتیجه نمایش داده می‌شود.</div>
 <h3>محاسبه تخفیف</h3><div class="grid"><div><label>قیمت اولیه (تومان)</label><input id="discountPrice" class="number" inputmode="decimal"></div><div><label>درصد تخفیف</label><input id="discountPercent" class="number" inputmode="decimal" placeholder="مثلاً 20"></div></div><button onclick="calculateDiscount()">محاسبه تخفیف</button><div id="discountResult" class="result">نتیجه نمایش داده می‌شود.</div>
 <h3>سود و زیان فروش</h3><div class="grid"><div><label>قیمت خرید (تومان)</label><input id="buyPrice" class="number" inputmode="decimal"></div><div><label>قیمت فروش (تومان)</label><input id="sellPrice" class="number" inputmode="decimal"></div></div><button onclick="calculateProfit()">محاسبه سود</button><div id="profitResult" class="result">نتیجه نمایش داده می‌شود.</div>
 <h3>محاسبه مالیات</h3><div class="grid"><div><label>مبلغ (تومان)</label><input id="taxAmount" class="number" inputmode="decimal"></div><div><label>درصد مالیات</label><input id="taxPercent" class="number" inputmode="decimal" placeholder="مثلاً 10"></div></div><button onclick="calculateTax()">محاسبه مالیات</button><div id="taxResult" class="result">نتیجه نمایش داده می‌شود.</div>
-<h3>محاسبه سن دقیق</h3><div class="grid"><div><label>تاریخ تولد میلادی</label><input id="birthDate" type="date"></div><div><label>تاریخ مبنا (اختیاری)</label><input id="ageAtDate" type="date"></div></div><button onclick="calculateAge()">محاسبه سن</button><div id="ageResult" class="result">سن به سال، ماه و روز نمایش داده می‌شود.</div>
+<h3 id="age-tool">محاسبه سن دقیق</h3><div class="grid"><div><label>تاریخ تولد میلادی</label><input id="birthDate" type="date"></div><div><label>تاریخ مبنا (اختیاری)</label><input id="ageAtDate" type="date"></div></div><button onclick="calculateAge()">محاسبه سن</button><div id="ageResult" class="result">سن به سال، ماه و روز نمایش داده می‌شود.</div>
 <h3>محاسبه اقساط وام</h3><div class="grid"><div><label>مبلغ وام (تومان)</label><input id="loanAmount" class="number" inputmode="decimal"></div><div><label>نرخ سود سالانه (درصد)</label><input id="loanRate" class="number" inputmode="decimal" placeholder="مثلاً 23"></div></div>
 <label>مدت بازپرداخت (ماه)</label><input id="loanMonths" class="number" inputmode="numeric" placeholder="مثلاً 36"><button onclick="calculateLoan()">محاسبه قسط</button><div id="loanResult" class="result">مبلغ قسط و کل بازپرداخت نمایش داده می‌شود.</div><p class="small">محاسبه با فرض اقساط مساوی ماهانه و نرخ اسمی سالانه است؛ کارمزد و شرایط اختصاصی بانک لحاظ نشده است.</p>
 <h3>محاسبه سود مرکب</h3><div class="grid"><div><label>سرمایه اولیه (تومان)</label><input id="compoundPrincipal" class="number" inputmode="decimal"></div><div><label>نرخ سود سالانه (درصد)</label><input id="compoundRate" class="number" inputmode="decimal"></div></div>
