@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>محاسبه تخفیف آنلاین | حسابچی</title>
+<meta name="description" content="قیمت بعد از تخفیف و مبلغی که سود می‌کنید را فوری حساب کنید.">
+<link rel="canonical" href="https://hesabchi24.ir/discount-calculator/">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-DNF0LC13V4"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-DNF0LC13V4');</script>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700;900&display=swap" rel="stylesheet">
+<style>*{box-sizing:border-box}body{margin:0;background:#f7f5ff;color:#14205a;font-family:Vazirmatn,Tahoma,sans-serif;line-height:1.9}
+header,main,footer{max-width:640px;margin:0 auto;padding:16px}a{color:#5b21b6}
+header a{font-weight:900;font-size:22px;text-decoration:none;color:#14205a}
+.box{background:linear-gradient(120deg,#1746d8,#0b1f7a 60%,#5b21b6);color:#fff;border-radius:28px;padding:22px}
+h1{margin:0 0 6px;font-size:26px}h2{font-size:18px}label{display:block;margin-top:12px;font-weight:700}
+input,button{width:100%;font:inherit;border:0;border-radius:14px;padding:10px 14px;margin-top:4px;color:#14205a}
+input{background:#fff;direction:ltr;text-align:right}button{margin-top:18px;background:#ffd23f;font-weight:900;cursor:pointer}
+input:focus-visible,button:focus-visible{outline:3px solid #e98bb9}
+#out{margin-top:16px;background:#fff;color:#14205a;border-radius:16px;padding:14px;white-space:pre-line;font-weight:700}#out:empty{display:none}
+footer{text-align:center;font-size:13px}footer a{margin:0 6px;display:inline-block}</style>
+</head>
+<body>
+<header><a href="/">حسابچی</a></header>
+<main>
+<div class="box"><h1>محاسبه تخفیف</h1><p>قیمت بعد از تخفیف و مبلغی که سود می‌کنید را فوری حساب کنید.</p>
+<form id="f"><label for="p">قیمت اصلی (تومان)</label><input id="p" inputmode="decimal" autocomplete="off"><label for="d">درصد تخفیف</label><input id="d" inputmode="decimal" autocomplete="off"><button>حساب کن</button></form><div id="out" aria-live="polite"></div></div>
+<h2>چطور حساب می‌شود؟</h2><p>مبلغ تخفیف برابر است با قیمت اصلی ضربدر درصد تخفیف تقسیم بر ۱۰۰. مثلاً کالای ۲۰۰ هزار تومانی با ۲۵٪ تخفیف، ۱۵۰ هزار تومان می‌شود.</p>
+</main>
+<footer><a href="/">صفحه اصلی</a><a href="/loan-calculator/">محاسبه وام</a><a href="/percent-calculator/">محاسبه درصد</a><a href="/gold-calculator.html">محاسبه طلا</a></footer>
+<script>
+function calc(){const p=num('p'),d=num('d');if(!(p>=0&&d>=0&&d<=100))return;return `قیمت نهایی: ${fa(p*(1-d/100))} تومان\nمبلغ تخفیف: ${fa(p*d/100)} تومان`}
+const num=id=>{const s=document.getElementById(id).value.replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[,٬\s]/g,'').replace('٫','.');return s===''?NaN:Number(s)};
+const fa=x=>x.toLocaleString('fa-IR',{maximumFractionDigits:2});
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();document.getElementById('out').textContent=calc()||'لطفاً عددها را درست وارد کنید.'});
+</script>
+</body>
+</html>
