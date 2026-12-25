@@ -3,37 +3,85 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>محاسبه ارزش افزوده ۱۴۰۵ | حسابچی</title>
-<meta name="description" content="محاسبه ارزش افزوده آنلاین و رایگان در حسابچی.">
+<title>محاسبه آنلاین مالیات بر ارزش افزوده ۱۴۰۵ | حسابچی</title>
+<meta name="description" content="محاسبه آنلاین و رایگان مالیات بر ارزش افزوده؛ مبلغ کالا یا خدمت و نرخ مالیات را وارد کنید و مبلغ نهایی یا اصل مبلغ بدون مالیات را ببینید.">
+<meta name="robots" content="index,follow">
 <link rel="canonical" href="https://hesabchi24.ir/vat-calculator.html">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-DNF0LC13V4"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-DNF0LC13V4');</script>
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700;900&display=swap" rel="stylesheet">
-<style>*{box-sizing:border-box}body{margin:0;background:#f7f5ff;color:#14205a;font-family:Vazirmatn,Tahoma,sans-serif;line-height:1.9}
-header,main,footer{max-width:640px;margin:0 auto;padding:16px}a{color:#5b21b6}
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f7f5ff;color:#14205a;font-family:Vazirmatn,Tahoma,sans-serif;line-height:1.9}
+header,main,footer{max-width:640px;margin:0 auto;padding:16px}
+a{color:#5b21b6}
 header a{font-weight:900;font-size:22px;text-decoration:none;color:#14205a}
 .box{background:linear-gradient(120deg,#1746d8,#0b1f7a 60%,#5b21b6);color:#fff;border-radius:28px;padding:22px}
-h1{margin:0 0 6px;font-size:26px}h2{font-size:18px}label{display:block;margin-top:12px;font-weight:700}
+h1{margin:0 0 6px;font-size:26px}
+h2{font-size:18px;margin-top:24px}
+label{display:block;margin-top:12px;font-weight:700}
 input,button{width:100%;font:inherit;border:0;border-radius:14px;padding:10px 14px;margin-top:4px;color:#14205a}
-input{background:#fff;direction:ltr;text-align:right}button{margin-top:18px;background:#ffd23f;font-weight:900;cursor:pointer}
+input{background:#fff;direction:ltr;text-align:right}
+button{margin-top:18px;background:#ffd23f;font-weight:900;cursor:pointer}
 input:focus-visible,button:focus-visible{outline:3px solid #e98bb9}
-#out{margin-top:16px;background:#fff;color:#14205a;border-radius:16px;padding:14px;white-space:pre-line;font-weight:700}#out:empty{display:none}
-footer{text-align:center;font-size:13px}footer a{margin:0 6px;display:inline-block}
-select{width:100%;font:inherit;border:0;border-radius:14px;padding:10px 14px;color:#14205a}output{display:block;margin-top:16px;background:#fff;color:#14205a;border-radius:16px;padding:14px;white-space:pre-line;font-weight:700}.small{font-size:13px}</style>
+#out{margin-top:16px;background:#fff;color:#14205a;border-radius:16px;padding:14px;white-space:pre-line;font-weight:700}
+#out:empty{display:none}
+footer{text-align:center;font-size:13px}
+footer a{margin:0 6px;display:inline-block}
+select{width:100%;font:inherit;border:0;border-radius:14px;padding:10px 14px;color:#14205a}
+output{display:block;margin-top:16px;background:#fff;color:#14205a;border-radius:16px;padding:14px;white-space:pre-line;font-weight:700}
+.small{font-size:13px}
+.content{background:#fff;border-radius:18px;padding:18px;margin-top:18px}
+.content p{margin:8px 0}
+.faq details{border-bottom:1px solid #e8e5f2;padding:10px 0}
+.faq summary{font-weight:700;cursor:pointer}
+</style>
 </head>
 <body>
 <header><a href="/">حسابچی</a></header>
-<main><div class="box" id="c"><h1>محاسبه ارزش افزوده</h1><label for="va">مبلغ (تومان)</label><input id="va" type="number" inputmode="numeric" min="0" value="1000000"><label for="vr">نرخ (٪)</label><input id="vr" type="number" inputmode="numeric" min="0" value="10"><output class="result success" id="o-vat"></output><p class="small">اگر نرخ کالا یا خدمت شما فرق دارد، آن را تغییر دهید.</p></div></main>
-<footer><a href="/">صفحه اصلی</a></footer>
+<main>
+<div class="box" id="c">
+<h1>محاسبه ارزش افزوده</h1>
+<p>مبلغ کالا یا خدمت و نرخ مالیات را وارد کنید تا مبلغ نهایی یا اصل مبلغ بدون مالیات محاسبه شود.</p>
+<label for="va">مبلغ (تومان)</label>
+<input id="va" type="number" inputmode="numeric" min="0" value="1000000">
+<label for="vr">نرخ (٪)</label>
+<input id="vr" type="number" inputmode="decimal" min="0" step="any" value="10">
+<output class="result success" id="o-vat" aria-live="polite"></output>
+<p class="small">اگر نرخ کالا یا خدمت شما متفاوت است، مقدار نرخ را تغییر دهید. محاسبه بر اساس نرخ واردشده انجام می‌شود.</p>
+</div>
+
+<section class="content">
+<h2>مالیات بر ارزش افزوده چیست؟</h2>
+<p>مالیات بر ارزش افزوده، مالیاتی است که در مراحل عرضه کالا یا ارائه خدمات و مطابق مقررات مربوط محاسبه و دریافت می‌شود. برای برآورد مبلغ مالیات، کافی است مبلغ پایه و نرخ موردنظر را در ماشین‌حساب بالا وارد کنید.</p>
+<h2>فرمول محاسبه ارزش افزوده</h2>
+<p>اگر مبلغ اعلام‌شده بدون مالیات باشد، مالیات از ضرب مبلغ در نرخ مالیات به دست می‌آید و مبلغ نهایی برابر مجموع مبلغ پایه و مالیات است.</p>
+<p>اگر مبلغ اعلام‌شده شامل مالیات باشد، مبلغ پایه از تقسیم مبلغ کل بر یک به‌علاوه نرخ مالیات به دست می‌آید.</p>
+<h2>مثال محاسبه</h2>
+<p>برای نمونه، اگر مبلغ پایه ۱٬۰۰۰٬۰۰۰ تومان و نرخ واردشده ۱۰ درصد باشد، مالیات ۱۰۰٬۰۰۰ تومان و مبلغ نهایی ۱٬۱۰۰٬۰۰۰ تومان خواهد بود.</p>
+<p class="small">این ابزار یک محاسبه‌گر عمومی است. نرخ قابل اعمال ممکن است با توجه به سال، نوع کالا یا خدمت و مقررات و معافیت‌های قانونی متفاوت باشد؛ برای امور مالی و مالیاتی، نرخ و ضوابط معتبر مربوط به معامله خود را بررسی کنید.</p>
+</section>
+
+<section class="content faq">
+<h2>سوالات متداول ارزش افزوده</h2>
+<details><summary>چطور مالیات بر ارزش افزوده را محاسبه کنم؟</summary><p>مبلغ را در کادر اول و نرخ را به درصد در کادر دوم وارد کنید. ابزار مبلغ نهایی با مالیات و اصل مبلغ در حالت شامل مالیات را نمایش می‌دهد.</p></details>
+<details><summary>اگر مبلغ شامل مالیات باشد، چطور مبلغ اصلی را به دست بیاورم؟</summary><p>مبلغ کل را بر یک به‌علاوه نرخ مالیات تقسیم کنید. ماشین‌حساب حسابچی این محاسبه را به‌صورت خودکار انجام می‌دهد.</p></details>
+<details><summary>آیا نرخ مالیات همیشه ۱۰ درصد است؟</summary><p>خیر. نرخ قابل اعمال ممکن است با توجه به سال و نوع کالا یا خدمت و مقررات مربوط متفاوت باشد. نرخ درست را در ابزار وارد کنید.</p></details>
+<details><summary>آیا استفاده از ماشین‌حساب ارزش افزوده رایگان است؟</summary><p>بله، استفاده از این ابزار حسابچی رایگان است و محاسبات در همان صفحه انجام می‌شود.</p></details>
+</section>
+
+<section class="content">
+<h2>ابزارهای مرتبط حسابچی</h2>
+<p><a href="/salary-calculator.html">محاسبه حقوق و دستمزد</a></p>
+<p><a href="/eydi-calculator.html">محاسبه عیدی و سنوات</a></p>
+<p><a href="/loan-calculator/">محاسبه‌گر وام</a></p>
+<p><a href="/">مشاهده همه ابزارهای حسابچی</a></p>
+</section>
+</main>
+<footer><a href="/">صفحه اصلی حسابچی</a></footer>
 <script>
-(()=>{const $=i=>document.getElementById(i),n=i=>Math.max(0,+$(i).value||0),t=x=>Math.round(x).toLocaleString('fa-IR')+' تومان',MIN=554185;
-const run={
-eydi(){const b=n('eb'),r=Math.min(n('ed'),365)/365,e=Math.min(b*2,MIN*90)*r,s=b*r;return `عیدی: ${t(e)}\nسنوات: ${t(s)}\nجمع: ${t(e+s)}`},
-pay(){const kids=Math.floor(n('sk'))*MIN*3,g=n('sb')+5200000+(+$('sm').value)*500000+kids,ins=(g-kids)*.07;let x=g-ins,tax=0,low=40e6;
-for(const [top,r] of [[80e6,.1],[100e6,.15],[120e6,.2],[140e6,.25],[Infinity,.3]]){if(x>low)tax+=(Math.min(x,top)-low)*r;low=top}
-return `ناخالص: ${t(g)}\nبیمه: ${t(ins)}\nمالیات: ${t(tax)}\nخالص دریافتی: ${t(g-ins-tax)}`},
-loan(){const a=n('la'),r=n('lr')/1200,m=Math.floor(n('ln'));if(!m)return 'تعداد اقساط را وارد کنید.';const q=r?a*r/(1-Math.pow(1+r,-m)):a/m;return `قسط ماهانه: ${t(q)}\nکل سود: ${t(q*m-a)}\nکل بازپرداخت: ${t(q*m)}`},
-vat(){const a=n('va'),r=n('vr')/100;return `با افزودن مالیات: ${t(a*(1+r))}\nاگر مبلغ شامل مالیات است، اصل آن: ${t(a/(1+r))}`}};
+(()=>{const $=i=>document.getElementById(i),n=i=>Math.max(0,+$(i).value||0),t=x=>Math.round(x).toLocaleString('fa-IR')+' تومان';
+const run={vat(){const a=n('va'),r=n('vr')/100;return `با افزودن مالیات: ${t(a*(1+r))}\nاگر مبلغ شامل مالیات است، اصل آن: ${t(a/(1+r))}`}};
 const all=()=>$('o-vat').textContent=run.vat();
 $('c').addEventListener('input',all);all();})();
 </script>
