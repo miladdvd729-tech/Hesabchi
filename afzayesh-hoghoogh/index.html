@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>محاسبه درصد افزایش حقوق ۱۴۰۵ و مقایسه با تورم</title>
+<meta name="claude:search" content="محاسبه درصد افزایش حقوق و مقایسه با تورم: حقوق پارسال و امسال و تورم را وارد می‌کنید و می‌بینید حقوق و قدرت خرید چند درصد تغییر کرده. کارت قابل اشتراک هم می‌سازد.">
+<meta name="description" content="حقوق پارسال و امسالت را وارد کن و ببین حقوقت چند درصد زیاد شده و نسبت به تورم کجاست.">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#eef5f7;--ink:#0d2b36;--sub:#4a6570;--box:#fff;--line:#bcd3da;--water:#0b7285;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0b1c23;--ink:#e6f2f5;--sub:#9dbac4;--box:#122a33;--line:#2b4b57;--water:#4cc3d9}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0b1c23;--ink:#e6f2f5;--sub:#9dbac4;--box:#122a33;--line:#2b4b57;--water:#4cc3d9}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Vazirmatn,Tahoma,sans-serif;line-height:1.8}
+main{max-width:440px;margin:auto;padding:20px 16px}
+h1{font-size:1.7rem;font-weight:900;margin:0}
+p{margin:6px 0;color:var(--sub)}
+label{display:block;margin-top:14px;font-weight:700}
+input,button{width:100%;font:inherit;border-radius:10px;padding:10px 12px}
+input{border:1px solid var(--line);background:var(--box);color:var(--ink)}
+button{margin-top:18px;border:0;background:var(--water);color:var(--bg);font-weight:700;cursor:pointer}
+small{color:var(--sub)}
+#err{color:var(--ink);font-weight:700}
+img{max-width:100%;border-radius:14px;margin-top:16px}
+#out{margin-top:20px}
+[hidden]{display:none}
+</style>
+</head>
+<body>
+<main>
+<h1>حقوقت نسبت به پارسال چقدر بیشتر شده؟</h1>
+<p>حقوق پارسال و امسال را وارد کن. مبلغ‌ها جایی ارسال یا ذخیره نمی‌شوند.</p>
+<label for="old">حقوق ماهانه‌ی پارسال (تومان)</label>
+<input id="old" inputmode="numeric" placeholder="20,000,000">
+<label for="now">حقوق ماهانه‌ی امسال (تومان)</label>
+<input id="now" inputmode="numeric" placeholder="28,000,000">
+<label for="inf">نرخ تورم (درصد)</label>
+<input id="inf" inputmode="decimal" value="74.5">
+<small>تورم دوازده‌ماهه‌ی منتهی به آبان ۱۴۰۵. منبع: <a href="https://cbi.ir/Inflation/Inflation_FA.aspx" target="_blank" rel="noopener" style="color:var(--water)">بانک مرکزی ایران</a>. قابل تغییر است.</small>
+<button id="go">حساب کن</button>
+<p id="err" role="alert"></p>
+<section id="out" hidden aria-live="polite">
+<p><strong id="raise"></strong></p>
+<p id="need"></p>
+<img id="card" alt="">
+<button id="share">فرستادن کارت برای دوستان</button>
+<small>اگر دکمه کار نکرد، انگشتت را روی تصویر نگه دار و ذخیره‌اش کن. روی کارت مبلغ حقوق نوشته نمی‌شود.</small>
+</section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const num=s=>{s=s.replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[,٬\s]/g,'').replace(/[٫\/]/g,'.');return s===''?NaN:Number(s)};
+const fa=(n,d=0)=>n.toLocaleString('fa-IR',{maximumFractionDigits:d});
+let canvas;
+for(const id of ['old','now'])$(id).addEventListener('input',e=>{
+  const d=e.target.value.replace(/[۰-۹]/g,c=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(c)).replace(/[٠-٩]/g,c=>'٠١٢٣٤٥٦٧٨٩'.indexOf(c)).replace(/\D/g,'');
+  e.target.value=d.replace(/\B(?=(\d{3})+(?!\d))/g,',');
+});
+function draw(change){
+  canvas=document.createElement('canvas');canvas.width=canvas.height=1080;
+  const c=canvas.getContext('2d'),down=change<0,level=Math.max(.08,Math.min(.92,(1+change/100)*.6));
+  c.fillStyle='#eef5f7';c.fillRect(0,0,1080,1080);
+  // glass: water level shows remaining purchasing power
+  const top=330,h=500,y=top+h*(1-level);
+  c.fillStyle='#4cc3d9';c.fillRect(340,y,400,top+h-y);
+  c.strokeStyle='#0d2b36';c.lineWidth=14;c.beginPath();c.moveTo(340,top);c.lineTo(340,top+h);c.lineTo(740,top+h);c.lineTo(740,top);c.stroke();
+  c.setLineDash([22,18]);c.lineWidth=6;c.beginPath();c.moveTo(340,top+h*.4);c.lineTo(740,top+h*.4);c.stroke();c.setLineDash([]);
+  c.direction='rtl';c.textAlign='center';c.fillStyle='#0d2b36';
+  c.font='700 54px Vazirmatn,Tahoma';c.fillText(Math.abs(change)<.5?'قدرت خرید حقوقم تقریباً ثابت مانده':'قدرت خرید حقوقم '+(down?'کم شده':'بیشتر شده'),540,130);
+  c.font='900 150px Vazirmatn,Tahoma';c.fillText(fa(Math.abs(change))+'٪',540,290);
+  c.font='700 48px Vazirmatn,Tahoma';c.fillText('مال تو چقدر؟',540,930);
+  c.fillText('hesabchi24.ir',540,1010);
+  $('card').src=canvas.toDataURL();
+  $('card').alt='کارت نتیجه: '+fa(Math.abs(change))+' درصد '+(down?'کاهش':'افزایش')+' قدرت خرید';
+}
+$('go').onclick=async()=>{
+  const o=num($('old').value),n=num($('now').value),i=num($('inf').value);
+  if(!(o>0&&n>0&&i>-100)){$('err').textContent='هر سه خانه را با عدد پر کن.';$('out').hidden=true;return}
+  $('err').textContent='';
+  const need=o*(1+i/100),change=(n/need-1)*100;
+  try{await document.fonts.load('900 100px Vazirmatn','۱آ')}catch(e){}
+  draw(change);
+  $('need').textContent=n<need?'برای اینکه عقب نیفتی، حقوق امسالت باید '+fa(need)+' تومان می‌بود؛ یعنی ماهی '+fa(need-n)+' تومان بیشتر.':'حقوقت از تورم عقب نمانده است.';
+  const up=(n/o-1)*100;
+  $('raise').textContent='حقوقت '+fa(Math.abs(up),1)+' درصد '+(up<0?'کم':'زیاد')+' شده، و قدرت خریدت '+fa(Math.abs(change),1)+' درصد '+(change<0?'کمتر':'بیشتر')+' شده است.';
+  $('out').hidden=false;
+};
+$('share').onclick=()=>canvas.toBlob(async b=>{
+  const f=new File([b],'hesabchi24.png',{type:'image/png'});
+  try{
+    if(navigator.canShare&&navigator.canShare({files:[f]}))await navigator.share({files:[f],text:'حقوق تو چقدر آب رفته؟ hesabchi24.ir'});
+    else{const a=document.createElement('a');a.href=canvas.toDataURL();a.download=f.name;a.click()}
+  }catch(e){}
+});
+</script>
+</body>
+</html>
