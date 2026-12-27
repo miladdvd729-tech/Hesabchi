@@ -4,82 +4,402 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>محاسبه آنلاین قسط وام و سود بانکی ۱۴۰۵ | حسابچی</title>
-<meta name="description" content="با ماشین حساب آنلاین و رایگان حسابچی، قسط ماهانه وام، کل سود و مبلغ بازپرداخت را بر اساس مبلغ وام، نرخ سود سالانه و تعداد اقساط محاسبه کنید.">
+<meta name="description" content="محاسبه آنلاین و رایگان قسط ماهانه وام، سود کل و مبلغ بازپرداخت با ماشین حساب حسابچی. محاسبه اقساط وام با هر مبلغ، سود و مدت بازپرداخت.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://hesabchi24.ir/loan-calculator/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="محاسبه آنلاین قسط وام و سود بانکی | حسابچی">
 <meta property="og:description" content="محاسبه رایگان قسط ماهانه، سود و کل بازپرداخت وام با ماشین حساب حسابچی.">
 <meta property="og:url" content="https://hesabchi24.ir/loan-calculator/">
+
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-DNF0LC13V4"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-DNF0LC13V4');</script>
-<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700;900&display=swap" rel="stylesheet">
-<style>*{box-sizing:border-box}body{margin:0;background:#f7f5ff;color:#14205a;font-family:Vazirmatn,Tahoma,sans-serif;line-height:1.9}
-header,main,footer{max-width:640px;margin:0 auto;padding:16px}a{color:#5b21b6}
-header a{font-weight:900;font-size:22px;text-decoration:none;color:#14205a}
-.box{background:linear-gradient(120deg,#1746d8,#0b1f7a 60%,#5b21b6);color:#fff;border-radius:28px;padding:22px}
-h1{margin:0 0 6px;font-size:26px}h2{font-size:18px}h3{font-size:16px}label{display:block;margin-top:12px;font-weight:700}
-input,button{width:100%;font:inherit;border:0;border-radius:14px;padding:10px 14px;margin-top:4px;color:#14205a}
-input{background:#fff;direction:ltr;text-align:right}button{margin-top:18px;background:#ffd23f;font-weight:900;cursor:pointer}
-input:focus-visible,button:focus-visible{outline:3px solid #e98bb9}
-#out{margin-top:16px;background:#fff;color:#14205a;border-radius:16px;padding:14px;white-space:pre-line;font-weight:700}#out:empty{display:none}
-footer{text-align:center;font-size:13px}footer a{margin:0 6px;display:inline-block}
-.content-section{margin-top:24px}.content-section p,.content-section li{line-height:2}.faq-item{margin:14px 0;padding:12px 14px;background:#fff;border-radius:14px}.faq-item h3{margin:0 0 6px}.note{font-size:13px;color:#4b557b}</style>
+<script>
+window.dataLayer=window.dataLayer||[];
+function gtag(){dataLayer.push(arguments);}
+gtag('js',new Date());
+gtag('config','G-DNF0LC13V4');
+</script>
+
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;900&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;
+background:#f7f5ff;
+color:#14205a;
+font-family:Vazirmatn,Tahoma,sans-serif;
+line-height:1.9
+}
+header,main,footer{
+max-width:680px;
+margin:0 auto;
+padding:16px
+}
+header a{
+font-weight:900;
+font-size:22px;
+text-decoration:none;
+color:#14205a
+}
+a{color:#5b21b6}
+.box{
+background:linear-gradient(120deg,#1746d8,#0b1f7a 60%,#5b21b6);
+color:#fff;
+border-radius:26px;
+padding:22px;
+box-shadow:0 12px 30px rgba(30,50,130,.14)
+}
+h1{margin:0 0 6px;font-size:26px}
+h2{font-size:19px;margin-top:25px}
+h3{font-size:16px}
+label{
+display:block;
+margin-top:13px;
+font-weight:700
+}
+input,button{
+width:100%;
+font:inherit;
+border:0;
+border-radius:13px;
+padding:12px 14px;
+margin-top:5px
+}
+input{
+background:#fff;
+color:#14205a;
+direction:ltr;
+text-align:left;
+font-weight:700;
+font-variant-numeric:tabular-nums
+}
+button{
+background:#ffd23f;
+color:#14205a;
+font-weight:900;
+cursor:pointer;
+margin-top:18px
+}
+input:focus-visible,button:focus-visible{
+outline:3px solid #e98bb9
+}
+.examples{
+display:flex;
+flex-wrap:wrap;
+gap:8px;
+margin-top:16px
+}
+.examples button{
+width:auto;
+margin:0;
+padding:7px 12px;
+font-size:12px;
+background:rgba(255,255,255,.17);
+color:white;
+border:1px solid rgba(255,255,255,.3)
+}
+#out{
+margin-top:17px;
+background:#fff;
+color:#14205a;
+border-radius:17px;
+padding:16px;
+font-weight:700;
+display:none
+}
+.result-row{
+display:flex;
+justify-content:space-between;
+gap:10px;
+padding:8px 0;
+border-bottom:1px solid #eee
+}
+.result-row:last-child{border:0}
+.result-number{font-weight:900;color:#1746d8}
+.content-section{margin-top:26px}
+.content-section p,.content-section li{line-height:2.1}
+.faq-item{
+margin:14px 0;
+padding:13px 15px;
+background:#fff;
+border-radius:14px
+}
+.faq-item h3{margin:0 0 5px}
+.note{font-size:13px;color:#4b557b}
+footer{text-align:center;font-size:13px}
+footer a{margin:0 6px;display:inline-block}
+</style>
+
 <script type="application/ld+json">
 {
-  "@context":"https://schema.org",
-  "@type":"WebApplication",
-  "name":"ماشین حساب آنلاین قسط وام حسابچی",
-  "url":"https://hesabchi24.ir/loan-calculator/",
-  "applicationCategory":"FinanceApplication",
-  "operatingSystem":"Any",
-  "inLanguage":"fa",
-  "description":"محاسبه آنلاین قسط ماهانه، سود کل و مبلغ بازپرداخت وام بر اساس مبلغ، نرخ سود سالانه و تعداد اقساط."
+ "@context":"https://schema.org",
+ "@type":"WebApplication",
+ "name":"ماشین حساب آنلاین قسط وام حسابچی",
+ "url":"https://hesabchi24.ir/loan-calculator/",
+ "applicationCategory":"FinanceApplication",
+ "operatingSystem":"Any",
+ "inLanguage":"fa",
+ "description":"محاسبه آنلاین قسط ماهانه، سود کل و مبلغ بازپرداخت وام."
 }
 </script>
 </head>
+
 <body>
-<header><a href="/">حسابچی</a></header>
+
+<header>
+<a href="/">حسابچی</a>
+</header>
+
 <main>
-<div class="box"><h1>محاسبه قسط وام</h1><p>مبلغ قسط ماهانه، کل بازپرداخت و سود وام را آنلاین و رایگان حساب کنید.</p>
-<form id="f"><label for="p">مبلغ وام (تومان)</label><input id="p" inputmode="decimal" autocomplete="off"><label for="r">سود سالانه (درصد)</label><input id="r" inputmode="decimal" autocomplete="off"><label for="n">تعداد اقساط (ماه)</label><input id="n" inputmode="decimal" autocomplete="off"><button>حساب کن</button></form><div id="out" aria-live="polite"></div></div>
+
+<div class="box">
+
+<h1>محاسبه آنلاین قسط وام</h1>
+
+<p>قسط ماهانه، مجموع سود و کل بازپرداخت وام خود را رایگان محاسبه کنید.</p>
+
+<form id="f">
+
+<label for="p">مبلغ وام (تومان)</label>
+<input id="p" type="text" inputmode="decimal" autocomplete="off" placeholder="مثلاً 100,000,000" required>
+
+<label for="r">سود سالانه (درصد)</label>
+<input id="r" type="text" inputmode="decimal" autocomplete="off" placeholder="مثلاً 18" required>
+
+<label for="n">تعداد اقساط (ماه)</label>
+<input id="n" type="text" inputmode="numeric" autocomplete="off" placeholder="مثلاً 36" required>
+
+<button type="submit">محاسبه اقساط وام</button>
+
+</form>
+
+<div class="examples">
+<button type="button" onclick="example(100000000,18,36)">وام ۱۰۰ میلیونی</button>
+<button type="button" onclick="example(200000000,18,36)">وام ۲۰۰ میلیونی</button>
+<button type="button" onclick="example(500000000,23,60)">وام ۵۰۰ میلیونی</button>
+</div>
+
+<div id="out" aria-live="polite"></div>
+
+</div>
 
 <section class="content-section">
+
 <h2>ماشین حساب وام چه چیزهایی را محاسبه می‌کند؟</h2>
-<p>با وارد کردن مبلغ وام، نرخ سود سالانه و تعداد اقساط، می‌توانید مبلغ تقریبی هر قسط، مجموع بازپرداخت و کل سود وام را محاسبه کنید. نتیجه محاسبه بلافاصله در همین صفحه نمایش داده می‌شود و استفاده از ابزار رایگان است.</p>
+
+<p>
+با ماشین حساب آنلاین حسابچی می‌توانید مبلغ قسط ماهانه، کل سود پرداختی و مجموع بازپرداخت وام را محاسبه کنید. کافی است مبلغ وام، نرخ سود سالانه و تعداد اقساط را وارد کنید تا نتیجه به‌صورت فوری نمایش داده شود.
+</p>
+
 <h2>روش محاسبه قسط وام</h2>
-<p>این ابزار از روش اقساط مساوی ماهانه استفاده می‌کند. در این روش، نرخ سود سالانه به نرخ ماهانه تبدیل می‌شود و مبلغ قسط با توجه به اصل وام، نرخ ماهانه و تعداد ماه‌های بازپرداخت به دست می‌آید.</p>
-<p>اگر نرخ سود صفر باشد، مبلغ وام به تعداد اقساط تقسیم می‌شود. برای نمونه، وام ۱۲ میلیون تومانی بدون سود با بازپرداخت ۱۲ ماهه، ماهانه یک میلیون تومان قسط خواهد داشت.</p>
-<h2>راهنمای وارد کردن اطلاعات وام</h2>
+
+<p>
+این ابزار از روش اقساط مساوی ماهانه استفاده می‌کند. ابتدا نرخ سود سالانه به نرخ سود ماهانه تبدیل می‌شود و سپس مبلغ هر قسط بر اساس اصل وام، نرخ سود و تعداد ماه‌های بازپرداخت محاسبه می‌شود.
+</p>
+
+<p>
+اگر سود وام صفر باشد، مبلغ وام به تعداد اقساط تقسیم می‌شود. برای مثال، وام ۱۲ میلیون تومانی بدون سود با بازپرداخت ۱۲ ماهه، ماهانه یک میلیون تومان قسط خواهد داشت.
+</p>
+
+<h2>مثال محاسبه وام ۱۰۰ میلیون تومانی</h2>
+
+<p>
+برای نمونه، اگر مبلغ وام ۱۰۰ میلیون تومان، سود سالانه ۱۸ درصد و مدت بازپرداخت ۳۶ ماه باشد، ماشین حساب حسابچی مبلغ تقریبی قسط ماهانه و مجموع سود و بازپرداخت را محاسبه می‌کند.
+</p>
+
+<h2>راهنمای استفاده از ماشین حساب وام</h2>
+
 <ul>
-<li><strong>مبلغ وام:</strong> اصل مبلغی را که دریافت می‌کنید، به تومان وارد کنید.</li>
-<li><strong>سود سالانه:</strong> نرخ سود سالانه اعلام‌شده برای وام را وارد کنید؛ برای مثال ۱۸.</li>
-<li><strong>تعداد اقساط:</strong> تعداد ماه‌های بازپرداخت را وارد کنید؛ برای مثال ۳۶.</li>
-<li>روی دکمه «حساب کن» بزنید تا قسط ماهانه، کل بازپرداخت و سود محاسبه شود.</li>
+<li><strong>مبلغ وام:</strong> اصل مبلغ وام را به تومان وارد کنید.</li>
+<li><strong>سود سالانه:</strong> نرخ سود اعلام‌شده بانک را وارد کنید؛ مثلاً ۱۸.</li>
+<li><strong>تعداد اقساط:</strong> تعداد ماه‌های بازپرداخت را وارد کنید؛ مثلاً ۳۶.</li>
+<li>روی دکمه محاسبه بزنید تا نتیجه نمایش داده شود.</li>
 </ul>
-<p class="note">توجه: نتیجه، برآورد ریاضی بر اساس نرخ سود و اقساط مساوی است. کارمزد، بیمه، هزینه تشکیل پرونده، جریمه‌ها، زمان‌بندی خاص پرداخت و شیوه محاسبه هر بانک ممکن است مبلغ واقعی پرداختی را تغییر دهد. برای اطلاع از مبلغ قطعی، قرارداد و جدول رسمی اقساط بانک را بررسی کنید.</p>
+
+<p class="note">
+توجه: نتیجه محاسبه، برآورد ریاضی بر اساس روش اقساط مساوی است. کارمزد، بیمه، هزینه تشکیل پرونده، جریمه‌ها و شیوه محاسبه هر بانک ممکن است مبلغ واقعی پرداختی را تغییر دهد. برای اطلاع از مبلغ قطعی، قرارداد و جدول رسمی اقساط بانک را بررسی کنید.
+</p>
+
 </section>
 
 <section class="content-section">
+
 <h2>سوالات متداول محاسبه قسط وام</h2>
-<div class="faq-item"><h3>برای محاسبه قسط وام چه اطلاعاتی لازم است؟</h3><p>مبلغ اصل وام، نرخ سود سالانه و تعداد اقساط به ماه لازم است.</p></div>
-<div class="faq-item"><h3>آیا محاسبه قسط وام رایگان است؟</h3><p>بله، استفاده از ماشین حساب وام حسابچی رایگان است و برای انجام محاسبه نیازی به ثبت‌نام ندارید.</p></div>
-<div class="faq-item"><h3>چرا مبلغ محاسبه‌شده ممکن است با قسط بانک متفاوت باشد؟</h3><p>ممکن است بانک علاوه بر سود، کارمزد، بیمه یا هزینه‌های دیگری دریافت کند یا روش و زمان‌بندی محاسبه متفاوتی داشته باشد. این ابزار فقط بر اساس اطلاعات واردشده و روش اقساط مساوی محاسبه می‌کند.</p></div>
-<div class="faq-item"><h3>اگر وام بدون سود باشد، قسط چگونه محاسبه می‌شود؟</h3><p>در حالت سود صفر، اصل مبلغ وام بر تعداد اقساط تقسیم می‌شود.</p></div>
+
+<div class="faq-item">
+<h3>برای محاسبه قسط وام چه اطلاعاتی لازم است؟</h3>
+<p>مبلغ اصل وام، نرخ سود سالانه و تعداد اقساط به ماه لازم است.</p>
+</div>
+
+<div class="faq-item">
+<h3>آیا محاسبه قسط وام رایگان است؟</h3>
+<p>بله، استفاده از ماشین حساب وام حسابچی رایگان است و نیازی به ثبت‌نام ندارد.</p>
+</div>
+
+<div class="faq-item">
+<h3>چرا مبلغ قسط با مبلغ اعلام‌شده بانک متفاوت است؟</h3>
+<p>ممکن است بانک هزینه بیمه، کارمزد یا هزینه‌های دیگری دریافت کند یا روش محاسبه متفاوتی داشته باشد.</p>
+</div>
+
+<div class="faq-item">
+<h3>اگر وام بدون سود باشد، قسط چگونه محاسبه می‌شود؟</h3>
+<p>در حالت سود صفر، اصل مبلغ وام بر تعداد اقساط تقسیم می‌شود.</p>
+</div>
+
+<div class="faq-item">
+<h3>آیا می‌توان مبلغ وام را به تومان وارد کرد؟</h3>
+<p>بله، تمام مبالغ این ماشین حساب بر اساس تومان محاسبه می‌شوند و اعداد هنگام تایپ به‌صورت خودکار سه‌رقمی جدا می‌شوند.</p>
+</div>
+
 </section>
 
 <section class="content-section">
-<h2>ابزارهای مرتبط حسابچی</h2>
-<p>برای محاسبات مالی دیگر می‌توانید از <a href="/discount-calculator/">محاسبه تخفیف</a>، <a href="/percent-calculator/">محاسبه درصد</a>، <a href="/salary-calculator.html">محاسبه حقوق و دستمزد</a> و <a href="/vat-calculator.html">محاسبه ارزش افزوده</a> استفاده کنید.</p>
+
+<h2>ابزارهای رایگان و مرتبط حسابچی</h2>
+
+<p>
+برای محاسبات مالی دیگر می‌توانید از ابزارهای زیر استفاده کنید:
+</p>
+
+<ul>
+<li><a href="/discount-calculator/">محاسبه آنلاین تخفیف</a></li>
+<li><a href="/percent-calculator/">محاسبه درصد</a></li>
+<li><a href="/salary-calculator.html">محاسبه حقوق و دستمزد</a></li>
+<li><a href="/vat-calculator.html">محاسبه ارزش افزوده</a></li>
+<li><a href="/gold-calculator.html">محاسبه قیمت طلا</a></li>
+</ul>
+
 </section>
+
 </main>
-<footer><a href="/">صفحه اصلی</a><a href="/discount-calculator/">محاسبه تخفیف</a><a href="/percent-calculator/">محاسبه درصد</a><a href="/gold-calculator.html">محاسبه طلا</a></footer>
+
+<footer>
+<a href="/">صفحه اصلی</a>
+<a href="/discount-calculator/">محاسبه تخفیف</a>
+<a href="/percent-calculator/">محاسبه درصد</a>
+<a href="/gold-calculator.html">محاسبه طلا</a>
+</footer>
+
 <script>
-function calc(){const p=num('p'),r=num('r')/1200,n=num('n');if(!(p>0&&r>=0&&Number.isInteger(n)&&n>0))return;
-const m=r?p*r/(1-Math.pow(1+r,-n)):p/n,t=m*n;return `قسط ماهانه: ${fa(Math.round(m))} تومان\nکل بازپرداخت: ${fa(Math.round(t))} تومان\nکل سود: ${fa(Math.round(t-p))} تومان`}
-const num=id=>{const s=document.getElementById(id).value.replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[,٬\s]/g,'').replace('٫','.');return s===''?NaN:Number(s)};
-const fa=x=>x.toLocaleString('fa-IR',{maximumFractionDigits:2});
-document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();document.getElementById('out').textContent=calc()||'لطفاً عددها را درست وارد کنید.'});
+
+// تبدیل اعداد فارسی و عربی به انگلیسی
+function normalizeDigits(value){
+return String(value)
+.replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d))
+.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d))
+.replace(/[٬,]/g,'')
+.replace(/٫/g,'.')
+.replace(/[^\d.]/g,'');
+}
+
+// جداکننده سه رقمی هنگام تایپ
+function formatInput(el){
+const old=el.value;
+const cursor=el.selectionStart || old.length;
+const digitsBefore=normalizeDigits(old.slice(0,cursor)).replace(/\./g,'').length;
+
+let value=normalizeDigits(old);
+const parts=value.split('.');
+if(parts.length>2){
+value=parts.shift()+'.'+parts.join('');
+}
+
+const split=value.split('.');
+const integer=split[0].replace(/\B(?=(\d{3})+(?!\d))/g,',');
+const formatted=integer+(split.length>1?'.'+split[1]:'');
+el.value=formatted;
+
+let newCursor=0,count=0;
+while(newCursor<formatted.length && count<digitsBefore){
+if(/\d/.test(formatted[newCursor]))count++;
+newCursor++;
+}
+el.setSelectionRange(newCursor,newCursor);
+}
+
+// تبدیل ورودی به عدد
+function num(id){
+const value=normalizeDigits(document.getElementById(id).value);
+return value===''?NaN:Number(value);
+}
+
+// نمایش عدد فارسی با جداکننده
+function fa(value){
+return Math.round(value).toLocaleString('fa-IR');
+}
+
+// فرمول محاسبه قسط
+function calculate(){
+const p=num('p');
+const annual=num('r');
+const n=num('n');
+
+if(!Number.isFinite(p)||!Number.isFinite(annual)||!Number.isFinite(n)||
+p<=0||annual<0||annual>100||!Number.isInteger(n)||n<=0||n>600){
+return null;
+}
+
+const r=annual/1200;
+const monthly=r===0?p/n:p*r/(1-Math.pow(1+r,-n));
+const total=monthly*n;
+const interest=total-p;
+
+return {monthly,total,interest};
+}
+
+// نمایش نتیجه
+function showResult(){
+const result=calculate();
+const out=document.getElementById('out');
+
+if(!result){
+out.style.display='block';
+out.innerHTML='لطفاً مبلغ وام، سود سالانه و تعداد اقساط را به‌درستی وارد کنید.';
+return;
+}
+
+out.style.display='block';
+out.innerHTML=`
+<div class="result-row">
+<span>قسط ماهانه</span>
+<span class="result-number">${fa(result.monthly)} تومان</span>
+</div>
+<div class="result-row">
+<span>کل بازپرداخت</span>
+<span class="result-number">${fa(result.total)} تومان</span>
+</div>
+<div class="result-row">
+<span>کل سود وام</span>
+<span class="result-number">${fa(result.interest)} تومان</span>
+</div>
+`;
+}
+
+// مثال‌های آماده
+function example(p,r,n){
+document.getElementById('p').value=p.toLocaleString('en-US');
+document.getElementById('r').value=String(r);
+document.getElementById('n').value=n.toLocaleString('en-US');
+showResult();
+}
+
+// فعال کردن قالب‌بندی خودکار
+['p','r','n'].forEach(id=>{
+const el=document.getElementById(id);
+el.addEventListener('input',()=>{
+formatInput(el);
+document.getElementById('out').style.display='none';
+});
+});
+
+// اجرای محاسبه
+document.getElementById('f').addEventListener('submit',function(e){
+e.preventDefault();
+showResult();
+});
+
 </script>
+
 </body>
 </html>
